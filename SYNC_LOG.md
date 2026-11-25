@@ -342,3 +342,10 @@ Entries before 2026-10-01 are in `archive/SYNC_LOG/2026-09.md` (A-011 in `archiv
 - What moved: umwayi-os PRs 183 to 193 merged, none open; delegation rule; Muse route on free credits (public work only); the governor's purpose and goal shares.
 - Checked: PR state read from GitHub on 2026-11-23; no em dashes in the added text; no card number, balance or key in the added text.
 - Not done: nothing pushed. The git remote URL holds a token (reported earlier); revoke it first, reset the remote to the plain https address, then push. Do not commit `.claude/`. `MASTER_CONTEXT.md`, `projects/kiroween.md`, the journal and the site were not changed.
+
+- Source: Miguel's request of 2026-11-24 13:27 (merge 216, one PR at a time, free credits accepted, tick 10.51, PR watch every 15 minutes).
+- Updated: `queue.md` (D-93 to D-95), `docs/plans/umwayi-os-queue-2026-11-24.md` (new, public copy of the PR queue).
+- Not done: nothing committed or pushed.
+- 2026-11-24 23:2x: queue public copy refreshed to PRs 200 to 234 (uncommitted).
+- 2026-11-25 11:3x: queue public copy refreshed to PRs 200 to 245; next steps now put the first real enforced run ahead of 2027 (uncommitted).
+- 2026-11-25 14:3x: queue public copy refreshed to PRs 200 to 251; committed and pushed on the owner's word (not committed: .claude/, the MCP bridge brief pdf, site/tech/mcp-the-bridge.md).
