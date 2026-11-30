@@ -1,17 +1,13 @@
 ---
-title: Sijali
-date: 2026-11-30T00:00:00.000Z
-summary: >-
-  Sijali is Swahili for I don't care. Why I think saying it about the truth
-  stops you from doing the work, what Rick from Rick and Morty shows about that,
-  and what to do instead. My opinion, with the limits I can see.
+title: "Sijali"
+date: 2026-11-30
+summary: "Sijali is Swahili for I don't care. Why I think saying it about the truth stops you from doing the work, what Rick from Rick and Morty shows about that, and what to do instead. My opinion, with the limits I can see."
 draft: false
-tags:
-  - Philosophy
-  - Truth
-  - Opinion
+illustration: sijali.svg
+illustrationAlt: "A sheep turns its back on a gap in a fence and says sijali. The shepherd says the gap does not care."
+tags: ["Philosophy", "Truth", "Opinion"]
 crossposted:
-  devto: 'https://dev.to/miguel_shinyenyi_e2291c8c/sijali-5fjl'
+  devto: "https://dev.to/miguel_shinyenyi_e2291c8c/sijali-5fjl"
 ---
 
 ## What I keep noticing
