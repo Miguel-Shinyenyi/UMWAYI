@@ -1,18 +1,9 @@
 ---
-title: Drown within yourself or work towards others
-date: 2026-11-30T00:00:00.000Z
-summary: >-
-  Two ways to spend your attention, and the one I picked. Why I think turning
-  inward costs more than it gives, why someone else's problem has edges you can
-  finish, and the limits of that idea. My opinion, with the limits I can see.
+title: "Drown within yourself or work towards others"
+date: 2026-11-30
+summary: "Two ways to spend your attention, and the one I picked. Why I think turning inward costs more than it gives, why someone else's problem has edges you can finish, and the limits of that idea. My opinion, with the limits I can see."
 draft: false
-tags:
-  - Philosophy
-  - Attention
-  - Opinion
-crossposted:
-  devto: >-
-    https://dev.to/miguel_shinyenyi_e2291c8c/drown-within-yourself-or-work-towards-others-5bl0
+tags: ["Philosophy", "Attention", "Opinion"]
 ---
 
 ## What I keep noticing
@@ -20,7 +11,9 @@ crossposted:
 I wrote three lines in my notes this week.
 
 Actors will people's stories into existence.
+
 Drown within yourself or work towards others.
+
 I will work towards others.
 
 I think these three lines describe one choice about where your attention goes. This is my opinion. I have not tested it against anything beyond what I have seen and read.
