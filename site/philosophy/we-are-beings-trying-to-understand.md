@@ -1,9 +1,18 @@
 ---
-title: "We are beings trying to understand"
-date: 2026-11-30
-summary: "My note said we are beings trying to understand, and the understanding never fully comes. Why I think that is true, what it costs when you wait for it, and what to do instead. My opinion, with the limits I can see."
+title: We are beings trying to understand
+date: 2026-11-30T00:00:00.000Z
+summary: >-
+  My note said we are beings trying to understand, and the understanding never
+  fully comes. Why I think that is true, what it costs when you wait for it, and
+  what to do instead. My opinion, with the limits I can see.
 draft: false
-tags: ["Philosophy", "Understanding", "Opinion"]
+tags:
+  - Philosophy
+  - Understanding
+  - Opinion
+crossposted:
+  devto: >-
+    https://dev.to/miguel_shinyenyi_e2291c8c/we-are-beings-trying-to-understand-mml
 ---
 
 ## What I keep noticing
