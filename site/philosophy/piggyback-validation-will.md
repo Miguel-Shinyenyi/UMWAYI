@@ -6,6 +6,8 @@ summary: >-
   validation beats the people around you, whether story lessons land, and why a
   child's will should be made workable. My opinion, with the limits I can see.
 draft: false
+illustration: piggyback-validation-will.svg
+illustrationAlt: A small sheep rides on a larger sheep and says carry me. The shepherd says carry your own will.
 tags:
   - Philosophy
   - Opinion
