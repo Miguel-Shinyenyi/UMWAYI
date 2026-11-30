@@ -6,6 +6,8 @@ draft: false
 illustration: we-are-beings-trying-to-understand.svg
 illustrationAlt: "A sheep stands on a ridge and sees more ridges beyond it. The shepherd says every ridge shows the next."
 tags: ["Philosophy", "Understanding", "Opinion"]
+crossposted:
+  devto: "https://dev.to/miguel_shinyenyi_e2291c8c/we-are-beings-trying-to-understand-mml"
 ---
 
 ## What I keep noticing

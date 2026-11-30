@@ -6,6 +6,8 @@ draft: false
 illustration: sijali.svg
 illustrationAlt: "A sheep turns its back on a gap in a fence and says sijali. The shepherd says the gap does not care."
 tags: ["Philosophy", "Truth", "Opinion"]
+crossposted:
+  devto: "https://dev.to/miguel_shinyenyi_e2291c8c/sijali-5fjl"
 ---
 
 ## What I keep noticing
