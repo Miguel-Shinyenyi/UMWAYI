@@ -1,9 +1,18 @@
 ---
-title: "Piggybacking, validation and the will"
-date: 2026-11-30
-summary: "Five notes from one day: people who piggyback and then get angry, why outside validation beats the people around you, whether story lessons land, and why a child's will should be made workable. My opinion, with the limits I can see."
+title: 'Piggybacking, validation and the will'
+date: 2026-11-30T00:00:00.000Z
+summary: >-
+  Five notes from one day: people who piggyback and then get angry, why outside
+  validation beats the people around you, whether story lessons land, and why a
+  child's will should be made workable. My opinion, with the limits I can see.
 draft: false
-tags: ["Philosophy", "Opinion", "People"]
+tags:
+  - Philosophy
+  - Opinion
+  - People
+crossposted:
+  devto: >-
+    https://dev.to/miguel_shinyenyi_e2291c8c/piggybacking-validation-and-the-will-2bbe
 ---
 
 ## What I keep noticing
