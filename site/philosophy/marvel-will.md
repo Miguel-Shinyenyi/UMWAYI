@@ -1,11 +1,21 @@
 ---
-title: "The will at the end of Marvel films"
-date: 2026-12-01
-summary: "Four Marvel endings decided by a choice, and one that is not. What they show about will, checked against articles, with the limits I can see. My opinion."
+title: The will at the end of Marvel films
+date: 2026-12-01T00:00:00.000Z
+summary: >-
+  Four Marvel endings decided by a choice, and one that is not. What they show
+  about will, checked against articles, with the limits I can see. My opinion.
 draft: false
 illustration: marvel-will.svg
-illustrationAlt: "A sheep stands at an open gate and says I will pay it. The shepherd says the will shows in the cost."
-tags: ["Philosophy", "Film", "Opinion"]
+illustrationAlt: >-
+  A sheep stands at an open gate and says I will pay it. The shepherd says the
+  will shows in the cost.
+tags:
+  - Philosophy
+  - Film
+  - Opinion
+crossposted:
+  devto: >-
+    https://dev.to/miguel_shinyenyi_e2291c8c/the-will-at-the-end-of-marvel-films-i01
 ---
 
 ## What I keep noticing
