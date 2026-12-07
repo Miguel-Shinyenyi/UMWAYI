@@ -326,3 +326,34 @@ Entries before 2026-10-01 are in `archive/SYNC_LOG/2026-09.md` (A-011 in `archiv
 - Backend data store corrected to Neon (serverless Postgres, free plan limits as of Nov 16). umwayi serve stays local; multi user shared mode is W74, later, off by default.
 - Narrative: deterministic means same rules, same decision, not deterministic output; role separation by model family (W73); handoff notes per task do not make an agent obey (W42, F13); Google sign in is identity only.
 - Voice script v2 applied in the video pack on the Mac (V1 rewritten, V12 added), with backups in pre-narrative-2026-11-16/.
+
+## 2026-11-23 08:40 (hub zip v12, replaces v11)
+
+- Source: Miguel's request of 2026-11-23 08:30 to update the hub and Notion and read the pending items from the task queue.
+- Updated: `queue.md` (D-80 to D-87), new `docs/plans/umwayi-os-task-queue-2026-11-23.md`.
+- What moved: umwayi-os PRs 159 to 181 are merged (rounds 4 and 5): W78 steps 1A, 1B, 2 and 3, the guidance items, W9.13 OpenCode as a goal helper (fake only), the default timeout of 60 minutes, the guard count fix, and the honesty pass. Open: 182 (W41 B1), 183 (W41 C2), 184 (W49 record, no key); all three stop for the owner. The decision rows come from the project docs and the owner's messages of Nov 17 to Nov 23. The Medium essay "The Kernel and Policy" was read in full and reviewed by a council of three models: it does not disprove umwayi-os, and it gave tasks N1 to N7.
+- Checked: PR numbers and merge state were read from GitHub on 2026-11-23 08:40; no em dashes in the added text.
+- Not done: nothing pushed (Claude Code commits the files on a branch; do not commit `.claude/`); `site/now.md` and `site/projects/umwayi.md` dates were not changed because their text did not change; the encrypted journal was not touched; `MASTER_CONTEXT.md` and `projects/kiroween.md` were not changed since v9; the status rows PR 135 to 158 are not itemised here (see `docs/status-log.md` in umwayi-os).
+
+## 2026-11-23 16:30 (hub zip v13, replaces v12)
+
+- Source: Miguel's request of 2026-11-23 16:24 to update the hub and Notion, then review and merge PR 193.
+- Updated: `queue.md` (D-88 to D-92), `docs/plans/umwayi-os-task-queue-2026-11-23.md` (update section).
+- What moved: umwayi-os PRs 183 to 193 merged, none open; delegation rule; Muse route on free credits (public work only); the governor's purpose and goal shares.
+- Checked: PR state read from GitHub on 2026-11-23; no em dashes in the added text; no card number, balance or key in the added text.
+- Not done: nothing pushed. The git remote URL holds a token (reported earlier); revoke it first, reset the remote to the plain https address, then push. Do not commit `.claude/`. `MASTER_CONTEXT.md`, `projects/kiroween.md`, the journal and the site were not changed.
+
+- Source: Miguel's request of 2026-11-24 13:27 (merge 216, one PR at a time, free credits accepted, tick 10.51, PR watch every 15 minutes).
+- Updated: `queue.md` (D-93 to D-95), `docs/plans/umwayi-os-queue-2026-11-24.md` (new, public copy of the PR queue).
+- Not done: nothing committed or pushed.
+- 2026-11-24 23:2x: queue public copy refreshed to PRs 200 to 234 (uncommitted).
+- 2026-11-25 11:3x: queue public copy refreshed to PRs 200 to 245; next steps now put the first real enforced run ahead of 2027 (uncommitted).
+- 2026-11-25 14:3x: queue public copy refreshed to PRs 200 to 251; committed and pushed on the owner's word (not committed: .claude/, the MCP bridge brief pdf, site/tech/mcp-the-bridge.md).
+
+## 2026-12-08 (umwayi-os becomes the main project on the site)
+
+- Source: the owner's request of 2026-12-08 00:36, relayed by the guide (G-0140, G-0141, SITE-UPDATE-2026-12-08.md), and the owner's decisions of 2026-12-07.
+- Updated: `site/projects/umwayi-os.md` (new), `site/now.md` (building line), `site/projects/umwayi.md` (one line pointing to umwayi-os), `queue.md` (D-97 to D-102), `docs/plans/umwayi-os-queue-2026-11-24.md` (public copy refreshed to PRs 200 to 276). The guide's draft MCP article goes in too: `site/tech/mcp-the-bridge.md` (still draft), `site/illustrations/mcp-the-bridge.svg`, and its scene in `site/tools/illustrations.py`.
+- Also in this branch: the two hub updates of 2026-11-23 and 2026-11-25 (D-80 to D-95), which were committed but never merged.
+- Checked: umwayi-os PR states read from GitHub on 2026-12-08 (270 merged, 276 open); the site build and the mobile check (see the PR).
+- Not done: the home page still features Settlement Engine, because that choice is in miguel-site code; it needs its own miguel-site PR. Not committed: `.claude/` and `docs/plans/mcp-the-bridge-brief.pdf` (the owner decides).

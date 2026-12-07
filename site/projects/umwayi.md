@@ -1,7 +1,7 @@
 ---
 title: "UMWAYI"
 date: 2026-09-18
-updated: 2026-11-16
+updated: 2026-12-08
 summary: "The hub behind this site. One master file holds my context. Journal entries update the projects they touch, and every sync is logged."
 draft: false
 status: "Live"
@@ -31,6 +31,9 @@ metaphor. This site's homepage pulls its open questions and open decisions strai
 UMWAYI at build time, and every article, project page, illustration, and the Now section are
 markdown files in UMWAYI's `site/` folder. The site's own repo holds only the code that
 renders them.
+
+umwayi-os grew out of this hub and is now my main project. It is the rules layer for AI coding
+agents; read about it on [the umwayi-os page](https://miguel-shinyenyi.github.io/miguel-site/projects/umwayi-os/).
 
 ## What I took from it
 
