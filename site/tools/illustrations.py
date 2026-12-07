@@ -1194,6 +1194,33 @@ SCENES["philosophy/will-force-and-giving-way"] = (
 )
 
 
+# mcp-the-bridge: an agent crosses a bridge to another side's tools, with a gate on the bridge.
+SCENES["tech/mcp-the-bridge"] = (
+    "A gate on the bridge",
+    "A river runs down the middle. On the left bank a box labelled umwayi-os rules and a sheep for the agent. On the right bank a box labelled other people's tools. A bridge crosses the river with a gate in the middle. The shepherd says the gate decides what crosses.",
+    f"""
+<path d="M330 150 C360 220 300 300 345 360 V450 H455 V360 C410 300 470 220 430 150 Z" fill="#B9D0D6" stroke="none"/>
+<path d="M350 180 C375 235 330 290 365 340 M395 170 C420 230 385 285 415 335" stroke="#FBF8F1" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+{_box(60, 150, 200, 56, "YOUR RULES", PAPER)}
+{_box(540, 150, 200, 56, "THEIR TOOLS", OCHRE_L)}
+<rect x="250" y="250" width="300" height="20" rx="6" fill="{OCHRE}" stroke="{INK}" stroke-width="3"/>
+<g stroke="{INK}" stroke-width="4">
+<rect x="379" y="190" width="18" height="80" rx="5" fill="{OCHRE_L}"/>
+<rect x="403" y="190" width="18" height="80" rx="5" fill="{OCHRE_L}"/>
+<path d="M379 212 H421" stroke-width="6"/>
+</g>
+{label(400, 176, "THE GATE", 14)}
+{label(400, 300, "YES  NO  ASK ME FIRST", 12)}
+{sheep(150, 250, 0.4)}
+{label(150, 292, "AGENT", 12)}
+{_arrow(205, 244, 250, 258)}
+{_arrow(550, 258, 590, 246)}
+{shepherd(750, 430, 0.5, flip=True)}
+{bubble(110, 350, 420, 58, "The gate decides what crosses.", 22, tail="left")}
+""",
+)
+
+
 if __name__ == "__main__":
     for key, (title, desc, body) in SCENES.items():
         name = key.split("/")[1] + ".svg"
