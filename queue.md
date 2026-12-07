@@ -112,6 +112,12 @@ These block queued work. Each has my recommendation. They are yours to decide.
 | D-94 | One open PR at a time, drafts included | ANSWERED 2026-11-24 13:27: only one pull request is open at any time, draft or not. The next branch stays local until the one ahead has merged. The guide's earlier wording, open the next as a draft, is withdrawn. | n/a | n/a |
 | D-95 | Task 10.51 ticked, PR watch, videos | ANSWERED 2026-11-24 13:27: the owner ticks task 10.51 (OpenCode real check, PR 164). The PR watch runs every 15 minutes. Videos are made but not posted until the owner says so. The Mozilla confirmation email is already received. | n/a | n/a |
 | D-96 | Credit figure and merge of PR 221 | ANSWERED 2026-11-24 14:22: the acceptance in units.yaml carries 10000 UU (round, below the billing page figure), public repo only. PR 221 merged 15:10 by the guide on the owner's merge word. Videos are made when asked and the same story file feeds the PR text, the video and the GUI that sits on top of the terminal (stories design note, PR 222, merged). Vercel previews are off (production only) after the rate limit. | n/a | n/a |
+| D-97 | Mac runs | ANSWERED 2026-12-07: go for the real Mac runs, Claude Code first, then OpenCode, then Muse, one at a time, each on video. REAL_ENFORCED_RUN_DONE stays with the owner. |
+| D-98 | Grill length | ANSWERED 2026-12-07: the auto mode grill asks 3 questions on average and 6 at most. |
+| D-99 | Goal budget | ANSWERED 2026-12-07: no fixed budget cap per goal. |
+| D-100 | Fix loop | ANSWERED 2026-12-07: stop after 3 failed fix tries, then consult the owner. |
+| D-101 | Kiro and the watch | ANSWERED 2026-12-07: Kiro stays paused; the guide's PR watch is resumed. |
+| D-102 | umwayi-os on the site | ANSWERED 2026-12-08: umwayi-os becomes the main project on the personal site (G-0140). |
 
 ## R. Routine Machine, from the brief
 

@@ -349,3 +349,11 @@ Entries before 2026-10-01 are in `archive/SYNC_LOG/2026-09.md` (A-011 in `archiv
 - 2026-11-24 23:2x: queue public copy refreshed to PRs 200 to 234 (uncommitted).
 - 2026-11-25 11:3x: queue public copy refreshed to PRs 200 to 245; next steps now put the first real enforced run ahead of 2027 (uncommitted).
 - 2026-11-25 14:3x: queue public copy refreshed to PRs 200 to 251; committed and pushed on the owner's word (not committed: .claude/, the MCP bridge brief pdf, site/tech/mcp-the-bridge.md).
+
+## 2026-12-08 (umwayi-os becomes the main project on the site)
+
+- Source: the owner's request of 2026-12-08 00:36, relayed by the guide (G-0140, G-0141, SITE-UPDATE-2026-12-08.md), and the owner's decisions of 2026-12-07.
+- Updated: `site/projects/umwayi-os.md` (new), `site/now.md` (building line), `site/projects/umwayi.md` (one line pointing to umwayi-os), `queue.md` (D-97 to D-102), `docs/plans/umwayi-os-queue-2026-11-24.md` (public copy refreshed to PRs 200 to 276). The guide's draft MCP article goes in too: `site/tech/mcp-the-bridge.md` (still draft), `site/illustrations/mcp-the-bridge.svg`, and its scene in `site/tools/illustrations.py`.
+- Also in this branch: the two hub updates of 2026-11-23 and 2026-11-25 (D-80 to D-95), which were committed but never merged.
+- Checked: umwayi-os PR states read from GitHub on 2026-12-08 (270 merged, 276 open); the site build and the mobile check (see the PR).
+- Not done: the home page still features Settlement Engine, because that choice is in miguel-site code; it needs its own miguel-site PR. Not committed: `.claude/` and `docs/plans/mcp-the-bridge-brief.pdf` (the owner decides).

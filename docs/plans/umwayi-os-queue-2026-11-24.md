@@ -1,8 +1,8 @@
-# umwayi-os queue, 2026-11-24 (public copy)
+# umwayi-os queue, refreshed 2026-12-08 (public copy)
 
 The guide keeps the full queue in the video pack folder CLAUDE-CODE-FEEDBACK (QUEUE.md). This page is the public part: what merged, what is open, what comes next. Hand items and private notes stay out of this file.
 
-## Merged: pull requests 200 to 251 (235 to 251 added on 2026-11-25)
+## Merged: pull requests 200 to 275 (252 to 275 added on 2026-12-08)
 - 200 to 215: seatbelt run refusal, provenance rehearsal, pre_push and pr_green, base must be main, confine hardening, the Muse route and PR queue design notes, the supervisor lessons as checks, the PR story check, providers in units.yaml.
 - 216 to 217, 219: Kiro pause line, keep_ready and queue low design, the feedback channel between the guide and the builder (docs).
 - 218: umwayi pr queue list and next, read only.
@@ -30,12 +30,26 @@ The guide keeps the full queue in the video pack folder CLAUDE-CODE-FEEDBACK (QU
 - 249: macOS Seatbelt behind a refusal. It stays off and CHECKED_ON_MAC stays False.
 - 250: tools/pr_open.py and tools/pr_watch.py, to open and watch a pull request.
 - 251: a design note for Claude Code sign-in under Seatbelt with an owner-made token (docs only). No token was made or read.
+- 252: credits.yaml, a rounded credit reading and its date, shown in budget status.
+- 253, 254, 258, 262: Muse through agents.py: the design note, Muse as a platform that can be checked and not started, agent run starts muse exec with a fake muse only, and the public mark, acceptance and stop line before a Muse run.
+- 256: the token_env key of an agent (G-0059 build 2). Nothing passes the token yet.
+- 257: OpenCode mutation tests name the whole anchor (tests only).
+- 259, 260, 266 to 269, 272: docs: the A and B specs, per role guesses for free routes, the real Muse check, the untrusted Muse workspace, goal publish, Muse answer and usage line, GitHub access.
+- 261 and 265: a free OpenCode route refuses a private repo; units.yaml carries the owner's public mark for the public repo.
+- 263 and 264: ci_shards check-balance and rebalance; merge_main repairs the shard balance.
+- 270, 271, 273: goal publish step 1 (the rules action goal_publish), goal root rules built from the repo rules.yaml, read from git HEAD.
+- 274: goal publish step 2, the module that pushes a task branch. Built by umwayi-os goal G-0008; a person generated the derived files and merged.
+- 275: goal publish step 3, the command umwayi goal publish. Built by umwayi-os goal G-0011; a person generated the derived files and merged.
+- 255 was closed without a merge.
 
 ## Open
-- Nothing open at the time of writing (2026-11-25 14:30).
+- 276: G-0059 build 3, the login check accepts the owner's measured token login, only for an agent that names token_env. It waits for the owner's merge word and a green node check (2026-12-08).
 
 ## Next, in order
-1. Done: the docs note on a real enforced run, macOS Seatbelt behind a refusal, the sign-in design note. Next: the first real enforced run. 2. The first real enforced run on Claude Code, then OpenCode, then Muse after M2 part 2 (owner decision 2026-11-25: no wait for 2027; dates are guidelines). 3. M2 part 2, the start through agents.py with a fake script (owner stop). 4. L9 part 2, L10, J2, J3, K2, the rest of M4. 5. The browser GUI layer (U1 step 4) and the base rules library (D-54). 6. Projects A and B before the Kiroween submit, with Kiro doing the real work and every test run recorded on video.
+1. G-0059 build 4: the start on the Mac passes the named token variable. Then token test two.
+2. The first real run on the Mac with the rules holding: Claude Code, then OpenCode, then Muse, one at a time, each on video.
+3. Findings from the self-built goals: the guide check logs its reason, a rerun shows the remaining budget, an expired plan shows as expired, a workdir that survives a restart.
+4. Design notes: the run record format, many projects and sessions, the fix loop and the grill.
 
 ## State of the claims
-Cooperative today, enforced where built. REAL_ENFORCED_RUN_DONE is False. The CI test of 232 is a test, not a real enforced run. Concept videos 17 to 20 are rendered and not posted.
+Cooperative today. REAL_ENFORCED_RUN_DONE is False and CHECKED_ON_MAC is False. Nothing is claimed for the Mac runs until one is recorded and the owner signs it off. The CI test of 232 is a test, not a real run.
