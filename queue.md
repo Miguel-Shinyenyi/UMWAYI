@@ -271,6 +271,7 @@ IDs match the `(H-nnn)` mark on the line in `backlog.md`. "Yours" means only you
 | H-079 | Layer 10 may use packages, in adapter packages only, pinned and listed in their README. Core stays standard library only. Answered yes on Nov 8 | AI OS | answered |
 | H-080 | Run the first real Claude Code chat on a machine with Node 22 and a Claude Code login; record whether the hook ran before the first prompt | umwayi-os task 10.31 | yours |
 | H-081 | Check the Founding.dev preview ("Taking a break") before Tue Nov 10, 10:59 Nairobi; do not publish until told | Founding.dev | yours |
+| H-082 | AWS credits, recorded 2026-12-08: about US$100, not yet read (amount, expiry, type and the services they cover). Held as a reserve; no build waits on them. Not confirmed to pay for Claude on Bedrock. | Hub | yours |
 
 ### Closes and the evidence
 
