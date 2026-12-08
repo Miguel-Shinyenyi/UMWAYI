@@ -1,5 +1,5 @@
 ---
-title: "A child's will, and the gods above it"
+title: 'A child''s will, and the gods above it'
 date: 2026-12-08T00:00:00.000Z
 summary: >-
   A child's will should be made workable, not put down. I follow that idea into
@@ -10,6 +10,9 @@ tags:
   - Philosophy
   - Society
   - Opinion
+crossposted:
+  devto: >-
+    https://dev.to/miguel_shinyenyi_e2291c8c/a-childs-will-and-the-gods-above-it-2bmp
 ---
 
 ## What I keep noticing
