@@ -10,9 +10,15 @@ tags:
   - Philosophy
   - Society
   - Opinion
+illustration: a-childs-will-and-the-gods.svg
+illustrationAlt: >-
+  A small sheep leans hard to the right. Stepping stones lead up a slope to a flag
+  marked one task. The shepherd stands to one side and says keep the pull, give it
+  a path.
 crossposted:
   devto: >-
     https://dev.to/miguel_shinyenyi_e2291c8c/a-childs-will-and-the-gods-above-it-2bmp
+  substack: https://shinyenyi.substack.com/p/a-childs-will-and-the-gods-above
 ---
 
 ## What I keep noticing

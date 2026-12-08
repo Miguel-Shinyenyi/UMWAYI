@@ -1221,6 +1221,29 @@ SCENES["tech/mcp-the-bridge"] = (
 )
 
 
+# a-childs-will-and-the-gods: a small sheep with a strong pull is given a path and one task, not put down.
+SCENES["philosophy/a-childs-will-and-the-gods"] = (
+    "Give the will a path",
+    "A small sheep leans hard to the right. Stepping stones lead from it up a slope to a flag labelled one task. The shepherd stands to one side and says keep the pull, give it a path.",
+    f"""
+<g stroke="{INK}" stroke-width="3">
+<ellipse cx="300" cy="414" rx="26" ry="9" fill="{OCHRE_L}"/>
+<ellipse cx="372" cy="404" rx="24" ry="8" fill="{OCHRE_L}"/>
+<ellipse cx="440" cy="394" rx="22" ry="8" fill="{OCHRE_L}"/>
+<ellipse cx="502" cy="384" rx="20" ry="7" fill="{OCHRE_L}"/>
+<ellipse cx="558" cy="375" rx="18" ry="7" fill="{OCHRE_L}"/>
+</g>
+<line x1="610" y1="372" x2="610" y2="292" stroke="#6B4423" stroke-width="6" stroke-linecap="round"/>
+<path d="M612 294 L668 312 L612 330 Z" fill="{OCHRE}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>
+{label(640, 276, "ONE TASK", 13)}
+{sheep(205, 434, 0.7, flip=True)}
+{label(205, 366, "THE WILL", 13)}
+{shepherd(85, 434, 0.55, flip=True)}
+{bubble(250, 40, 410, 58, "Keep the pull. Give it a path.", 22, tail="left")}
+""",
+)
+
+
 if __name__ == "__main__":
     for key, (title, desc, body) in SCENES.items():
         name = key.split("/")[1] + ".svg"
