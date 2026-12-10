@@ -276,7 +276,7 @@ IDs match the `(H-nnn)` mark on the line in `backlog.md`. "Yours" means only you
 | H-079 | Layer 10 may use packages, in adapter packages only, pinned and listed in their README. Core stays standard library only. Answered yes on Nov 8 | AI OS | answered |
 | H-080 | Run the first real Claude Code chat on a machine with Node 22 and a Claude Code login; record whether the hook ran before the first prompt | umwayi-os task 10.31 | yours |
 | H-081 | Check the Founding.dev preview ("Taking a break") before Tue Nov 10, 10:59 Nairobi; do not publish until told | Founding.dev | yours |
-| H-082 | Free credits, read 2026-12-08 (one UU = one cent). Muse US$144.00 usable. Modal US$100 (Meta hackathon grant, to 2027-10-31) plus US$1 a month, no card on the account, usable for cloud test runs. AWS US$100 (to 2027-11-16, US$0 used) on hold: Bedrock refuses the account with Error 002; AWS cases 179486219700965 (Kiro) and 179672377200445 (Bedrock) are open, check about 2026-12-10. Fireworks (US$1 prepaid, card on file) and Baseten (no credit, card on file) stay unused by owner decision. | Hub | yours |
+| H-082 | Free credits, read 2026-12-08 (one UU = one cent). Muse US$144.00 usable. Modal US$100 (Meta hackathon grant, to 2027-10-31) plus US$1 a month, no card on the account, usable for cloud test runs. AWS US$100 (to 2027-11-16, US$0 used) on hold: Bedrock refuses the account with Error 002; two AWS support cases (Kiro, Bedrock) are open, check about 2026-12-10. Fireworks (US$1 prepaid, card on file) and Baseten (no credit, card on file) stay unused by owner decision. | Hub | yours |
 
 ### Closes and the evidence
 
