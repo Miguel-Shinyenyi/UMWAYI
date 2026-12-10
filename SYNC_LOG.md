@@ -357,3 +357,26 @@ Entries before 2026-10-01 are in `archive/SYNC_LOG/2026-09.md` (A-011 in `archiv
 - Also in this branch: the two hub updates of 2026-11-23 and 2026-11-25 (D-80 to D-95), which were committed but never merged.
 - Checked: umwayi-os PR states read from GitHub on 2026-12-08 (270 merged, 276 open); the site build and the mobile check (see the PR).
 - Not done: the home page still features Settlement Engine, because that choice is in miguel-site code; it needs its own miguel-site PR. Not committed: `.claude/` and `docs/plans/mcp-the-bridge-brief.pdf` (the owner decides).
+
+## 2026-12-08 (free credits and cloud tests)
+
+- Source: the owner's requests of 2026-12-08 (credits, AWS cases, Modal, Fireworks and Baseten decision), relayed by the guide (G-0161 to G-0174).
+- Updated: `queue.md` (H-082 rewritten with the credit readings, D-103 added).
+- Facts: Muse US$144.00; Modal US$100 plus US$1 a month with no card; AWS US$100 on hold (Bedrock Error 002, two support cases open); Fireworks and Baseten unused. umwayi-os PR 290 merged (CHECKED_ON_MAC True).
+- Not committed yet: waits for the builder to open the hub PR. Never committed: `.claude/`, `docs/plans/mcp-the-bridge-brief.pdf`.
+
+## 2026-12-09 (umwayi-os state and the article)
+
+- Source: the owner's requests of 2026-12-08 and 2026-12-09, relayed by the guide (G-0187 to G-0199).
+- Updated: `queue.md` (D-104 added). Notion page "umwayi-os queue and status" refreshed to 9 Dec.
+- Facts: umwayi-os pull requests 299 to 303 and 307 to 310 merged on the owner word. The fix loop has its reader, cap, worktree command and records on main; the runner and same-branch publish are planned (plan 28, G-0038). Stacked tasks (G-0037) are in review as PR 311. Enforcement is still cooperative; REAL_ENFORCED_RUN_DONE is False.
+- The child's will article is live on Substack (web only) and on the site with its illustration (hub PRs 68 and 69).
+- Not committed yet: waits for the builder to open the hub PR (G-0200). Never committed: `.claude/`, `docs/plans/mcp-the-bridge-brief.pdf`, `site/tools/__pycache__/`.
+
+## 2026-12-10 (Modal self-building plan, reuse map, modules)
+
+- Source: the owner's requests of 2026-12-09 and 2026-12-10, relayed by the guide (G-0219 to G-0226).
+- Updated: `queue.md` (D-105 to D-107). Notion page "umwayi-os queue and status" refreshed to 10 Dec.
+- Facts: umwayi-os pull requests 322 to 331 merged on the owner word. PR 328 is the first self-repaired PR; its videos are posted. The owner set a target of the evening of 2026-12-13 for a self-building umwayi-os on Modal (one project, one user), built by two lanes (Mac builder and a Modal instance) on separate files. Plan sent to the builder as G-0226.
+- Not done: nothing on Modal has run yet. The owner has not yet answered the per-lane PR rule, the Modal Secrets or the go words.
+- Not committed yet: waits for the builder to open the hub PR (G-0227). Never committed: `.claude/`, `docs/plans/mcp-the-bridge-brief.pdf`, `site/tools/__pycache__/`.

@@ -118,6 +118,11 @@ These block queued work. Each has my recommendation. They are yours to decide.
 | D-100 | Fix loop | ANSWERED 2026-12-07: stop after 3 failed fix tries, then consult the owner. |
 | D-101 | Kiro and the watch | ANSWERED 2026-12-07: Kiro stays paused; the guide's PR watch is resumed. |
 | D-102 | umwayi-os on the site | ANSWERED 2026-12-08: umwayi-os becomes the main project on the personal site (G-0140). |
+| D-103 | Free credits and cloud tests | ANSWERED 2026-12-08: no Muse monthly spend limit and no pacing horizon; use the free credits under the umwayi-os rules and the budget governor. Test umwayi-os cloud long-running goals on Modal (compute) with Muse (model), owner questioned at the end. Fireworks and Baseten stay unused. |
+| D-104 | Standing merge rule and cross-gateway witness | ANSWERED 2026-12-08: the builder merges hub and miguel-site pull requests itself after checks and the site build pass, one at a time, never on main (G-0188, B-0216). umwayi-os pull requests merge only on the owner word. Muse, OpenCode and Claude Code each check that the other two keep the rules (G-0193, design note and PR next). | G-0188, G-0193 |
+| D-105 | Self-building umwayi-os on Modal | OPEN 2026-12-10: one project, one user, done by the evening of 2026-12-13. Two lanes on separate files: Mac builder and a Modal instance, meeting only at main through draft PRs. Step 0 (owner stop): one open PR per lane. Waits for the owner: the per-lane rule, the Modal Secrets (owner creates them, never in chat), go words for the first real Modal run and the unattended run. Plan: project doc umwayi-os-modal-two-lane-plan-2026-12-10.txt, sent as G-0226. |
+| D-106 | Reuse before building | DIRECTION 2026-12-10: reuse the Linux OS (users, groups, locks, cron), OCI images and devcontainer, Modal Sandboxes, Volumes and Secrets, GitHub identity and teams, Coder or code-server (check licence), LiteLLM, Tailscale or Cloudflare Tunnel, ntfy, a PWA before native apps. Debian slim for agent images, Alpine for small helpers. Keep as the product: rules gate, hash chained logbook, goal supervisor, fix loop, budget governor, panel. |
+| D-107 | Modules and clients | DIRECTION 2026-12-10: one core and API contract (umwayi serve), then web app, VS Code extension, PWA, always on service with login, native Android and iOS last. The UI never does more than the terminal. Multi-project design note (D1) waits for the owner. |
 
 ## R. Routine Machine, from the brief
 
@@ -271,7 +276,7 @@ IDs match the `(H-nnn)` mark on the line in `backlog.md`. "Yours" means only you
 | H-079 | Layer 10 may use packages, in adapter packages only, pinned and listed in their README. Core stays standard library only. Answered yes on Nov 8 | AI OS | answered |
 | H-080 | Run the first real Claude Code chat on a machine with Node 22 and a Claude Code login; record whether the hook ran before the first prompt | umwayi-os task 10.31 | yours |
 | H-081 | Check the Founding.dev preview ("Taking a break") before Tue Nov 10, 10:59 Nairobi; do not publish until told | Founding.dev | yours |
-| H-082 | AWS credits, recorded 2026-12-08: about US$100, not yet read (amount, expiry, type and the services they cover). Held as a reserve; no build waits on them. Not confirmed to pay for Claude on Bedrock. | Hub | yours |
+| H-082 | Free credits, read 2026-12-08 (one UU = one cent). Muse US$144.00 usable. Modal US$100 (Meta hackathon grant, to 2027-10-31) plus US$1 a month, no card on the account, usable for cloud test runs. AWS US$100 (to 2027-11-16, US$0 used) on hold: Bedrock refuses the account with Error 002; two AWS support cases (Kiro, Bedrock) are open, check about 2026-12-10. Fireworks (US$1 prepaid, card on file) and Baseten (no credit, card on file) stay unused by owner decision. | Hub | yours |
 
 ### Closes and the evidence
 
