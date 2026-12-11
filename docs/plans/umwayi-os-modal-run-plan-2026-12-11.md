@@ -132,9 +132,8 @@ Finish the running tasks. Run goal M (T-00 to T-09). Start P-01 as soon as T-02 
 PART C: PENDING WORK CARRIED INTO G-0256 (added by the builder, 2026-12-11 14:40, on the owner's word in chat)
 The owner said: any remaining task falls under G-0256, including the separate lanes and the locks. This replaces VERSION 3 CHANGES point 4 ("Locks. Not part of this goal"). Nothing here starts until the owner says so. The list is checked again at the start, because PRs still merge.
 
-C1. BUILT, NOT PUSHED (open these first, they are ready)
-- fix/run-id: open as PR 361 (15:3x). No longer part of G-0256 once it merges.
-- fix/planning-lane (0498507d): the G-0120 work (goal start has its own plan lock) with the outdated test removed. One conflict with main at 14:40. Replaces the failed G-0120.
+C1. BUILT BRANCHES
+All merged on 2026-12-11: the run id (PR 361) and the planning lane (PR 363, replaces the failed G-0120). Nothing built waits.
 
 C2. LOCKS AND LANES (tasks, in this order; recommended right after T-00)
 Done already: queue.md has one writer and a budget reservation is one step (PR 357); the repair lane has its own lock (349, 350, 352).
@@ -143,8 +142,11 @@ Done already: queue.md has one writer and a budget reservation is one step (PR 3
 - L-03 two builds at once: a live task is not marked lost and its worktree not swept (a lock per task); the goal budget sees a sibling's spend in flight; the repair locks are reviewed; the worktree cap of 8.
 Projects as separate OS users (T-02) do not replace these: they cover separate projects, not two builds of the self project.
 
-C3. FINISHED GOALS THAT MUST MERGE BEFORE THE START
-G-0130 (PR 358 open), G-0132, G-0133, G-0134, G-0135, G-0136.
+C3. FINISHED GOALS
+All merged: G-0130, G-0132, G-0133, G-0134, G-0135 (PR 364), G-0136 (PR 365).
+The goal loop was stopped for the hand merges, so the goal records of G-0134 to G-0136 may still say "in review" until a goal command observes the merges.
+From G-0134 on, a running loop plans the next goal by itself when little approved work waits. That spends budget. Start it only on the owner's word.
+- New: a starter outside the goal system. Since PR 364 the loop takes a moved main, prints the command that starts it again and exits 3. It never starts itself (owner choice: the one process start guard stays). T-03 needs this starter.
 
 C4. UNFINISHED GOALS (rework on their own branches, or drop with a reason)
 G-0127 one fix try on a code conflict; G-0131 the loop marks its own draft ready (Q-0180); G-0098 the tester's reason (check what PR 355 already covers); G-0089 and G-0061 T-03 stopped (Q-0190). Older failures to close or rework: G-0044, G-0047 T-04, G-0048 T-02, G-0049, G-0071, G-0079.
@@ -158,7 +160,8 @@ Check and close if already covered: Q-0132 and Q-0188 (355), Q-0169 (356), Q-014
 Owner decisions still open: Q-0028 (guard files changed during a run), Q-0080 (the panel, Part B), Q-0081 (central context).
 
 C6. REVIEW POINTS NOT STARTED
-G-0253 (PR 355) and G-0254 (PR 356) in the channel.
+G-0253 to G-0261 in the channel (PRs 355 to 361).
+Check first: G-0261 point 1. A helper that is given the run id of another live run might keep that run's spend out of its budget count. Not tested either way. If it can, it is an owner stop.
 
 C7. KNOWN BEFORE T-01
 On this Mac, main fails 3 tests in tests.budget.test_run_golden and 1 in tests.agents.test_broker_wiring. CI on Linux passes them.
