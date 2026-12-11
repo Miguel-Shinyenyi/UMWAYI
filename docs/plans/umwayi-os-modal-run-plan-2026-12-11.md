@@ -132,6 +132,13 @@ Finish the running tasks. Run goal M (T-00 to T-09). Start P-01 as soon as T-02 
 PART C: PENDING WORK CARRIED INTO G-0256 (added by the builder, 2026-12-11 14:40, on the owner's word in chat)
 The owner said: any remaining task falls under G-0256, including the separate lanes and the locks. This replaces VERSION 3 CHANGES point 4 ("Locks. Not part of this goal"). Nothing here starts until the owner says so. The list is checked again at the start, because PRs still merge.
 
+C0. START CHECKS (first thing G-0256 does, before T-00; the owner's word of 2026-12-11: nothing runs in umwayi-os until G-0256 starts)
+1. Update the root: pull umwayi-self main with fast forward only (it was 43 commits behind after the last merges). Check that no PR is open, no task is running and the loop is stopped.
+2. Test the run id point of G-0261 (PR 361): can a helper given another live run's id keep that run's spend out of the budget count? Add a test with a forged id. If it can, stop and make it an owner stop.
+3. Read PART C again against the queue and the open PRs: PRs merge while the plan waits, so every line below may have changed.
+4. Ask the owner once for what only they can give: the Modal Secrets (created by the owner, never read or printed), the change to the spec lines about one helper at a time (needed for L-01), and the two rows not yet queued (pause on a usage limit; which model each role uses).
+5. The loop does not restart itself since PR 364. Until the outside starter exists, start it by hand after a merge. Plan new goals only on the owner's word: the loop plans by itself since G-0134 and that spends budget.
+
 C1. BUILT BRANCHES
 All merged on 2026-12-11: the run id (PR 361) and the planning lane (PR 363, replaces the failed G-0120). Nothing built waits.
 
