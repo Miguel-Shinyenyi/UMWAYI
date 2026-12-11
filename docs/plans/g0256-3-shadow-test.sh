@@ -1,0 +1,40 @@
+#!/bin/sh
+# Repo: UMWAYI (hub), path docs/plans/g0256-3-shadow-test.sh, new.
+# Step 3: the first shadow test of the panel on the laptop. It starts the goal loop through the driver for one slice,
+# then the panel votes on what waits (pull requests, plans, answers) and nothing is merged or approved by it.
+#     sh g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]
+# The three names are agents of ROOT/agents.yaml, one each of Claude Code (platform claude-code), Muse Code (platform
+# muse) and OpenCode (platform opencode). With any other three the panel does nothing and says so.
+# It spends real credits: the loop builds what is approved, and each vote is two helper runs.
+set -e
+[ $# -ge 3 ] || { echo "usage: sh g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]"; exit 64; }
+A="$1"; B="$2"; C="$3"; SECONDS_="${4:-1800}"; ROOT="${5:-$HOME/workspace/umwayi-self}"
+HOME_DIR="$HOME/workspace/umwayi-home"
+mkdir -p "$HOME_DIR"
+[ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
+cd "$ROOT"
+python3 - "$A" "$B" "$C" <<'PY'
+import sys
+from deploy import shadow
+word = shadow.panel_problem(".", sys.argv[1:4])
+if word:
+    print(f"No: these three are no panel ({word}). {shadow.PANEL_TEXT}")
+    print("Platforms found:", dict(zip(sys.argv[1:4], shadow.platforms_of(".", sys.argv[1:4]))))
+    sys.exit(2)
+print("The panel is one agent of each helper.")
+PY
+REPO="$(git remote get-url origin | sed 's#git@github.com:#https://github.com/#; s#\.git$##')"
+cat > "$HOME_DIR/projects.json" <<JSON
+{"version": 1, "projects": [{"id": "self", "kind": "self", "repo": "$REPO", "branch_prefix": "umwayi/",
+  "volume": "umwayi-project-self", "queue_file": "queue.md", "daily_cap_uu": 300, "schedule": "0 */6 * * *",
+  "enabled": true, "panel": ["$A", "$B", "$C"]}]}
+JSON
+python3 -m deploy.projects check "$HOME_DIR/projects.json"
+echo "--- one slice of $SECONDS_ seconds. To end it early from another terminal:"
+echo "    cd $ROOT && python3 -m deploy.driver stop self --home $HOME_DIR --projects $HOME_DIR/projects.json"
+python3 -m deploy.driver go self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json"
+python3 -m deploy.driver run self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json" --slice-seconds "$SECONDS_" || echo "--- the slice ended with exit $?"
+echo "--- shadow rows so far:"
+python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl"
+echo "--- the end review of the root:"
+python3 -m deploy.review "$ROOT" --cap 300
