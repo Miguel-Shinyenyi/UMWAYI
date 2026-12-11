@@ -132,6 +132,8 @@ Finish the running tasks. Run goal M (T-00 to T-09). Start P-01 as soon as T-02 
 PART C: PENDING WORK CARRIED INTO G-0256 (added by the builder, 2026-12-11 14:40, on the owner's word in chat)
 The owner said: any remaining task falls under G-0256, including the separate lanes and the locks. This replaces VERSION 3 CHANGES point 4 ("Locks. Not part of this goal"). Nothing here starts until the owner says so. The list is checked again at the start, because PRs still merge.
 
+OWNER DECISION, 2026-12-11: G-0256 is built as one large pull request outside umwayi-os, by Fable 5, after the owner switches to it and says go. This is the stated good reason for an outside PR: the Modal runner does not exist yet, so umwayi-os cannot build it. The normal routine (umwayi-os builds umwayi-os through goals, one outside PR at a time) resumes once it is built and merged. The PR body says Owner stop: yes and carries a Story of at least 100 words. The files the plan lists as never delegated to a vote stay the owner's to review in that PR. The C0 checks, the secrets rule (created by the owner, never read or printed), and the public repo and free credits only rule all still apply. Nothing starts before the owner says go.
+
 C0. START CHECKS (first thing G-0256 does, before T-00; the owner's word of 2026-12-11: nothing runs in umwayi-os until G-0256 starts)
 1. Update the root: pull umwayi-self main with fast forward only (it was 43 commits behind after the last merges). Check that no PR is open, no task is running and the loop is stopped.
 2. Test the run id point of G-0261 (PR 361): can a helper given another live run's id keep that run's spend out of the budget count? Add a test with a forged id. If it can, stop and make it an owner stop.
