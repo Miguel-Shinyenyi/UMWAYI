@@ -378,5 +378,30 @@ Entries before 2026-10-01 are in `archive/SYNC_LOG/2026-09.md` (A-011 in `archiv
 - Source: the owner's requests of 2026-12-09 and 2026-12-10, relayed by the guide (G-0219 to G-0226).
 - Updated: `queue.md` (D-105 to D-107). Notion page "umwayi-os queue and status" refreshed to 10 Dec.
 - Facts: umwayi-os pull requests 322 to 331 merged on the owner word. PR 328 is the first self-repaired PR; its videos are posted. The owner set a target of the evening of 2026-12-13 for a self-building umwayi-os on Modal (one project, one user), built by two lanes (Mac builder and a Modal instance) on separate files. Plan sent to the builder as G-0226.
+- Added later 2026-12-10 (G-0227 to G-0233): PRs 332 to 336 merged on the owner word (loop over all goals, CI reruns and one fix try, add-only conflicts, merge main into a conflicting PR, fast-forward main before each task). PR 337 open. Hackathon direction recorded as D-108 (Open Agentic Web Challenge, Twilio Voice AI); G-0233 asks for a multi-project design note first. AWS cases still open, Bedrock reply drafted and not sent. Notion page refreshed again.
+- Added 2026-12-10 evening: PR 337 merged on the owner word (d3c5aa4). Video parameters version 2 stored (docs/plans/umwayi-video-parameters-2026-12-10.md, queue D-109), from 20 measured videos. Notion refreshed. The builder gets the new file with the hub PR; the video task itself waits for the owner yes.
+- Added 2026-12-10 evening: PR 338 (G-0088 T-01, publish numbers a task in review with no worktree) merged on the owner word (037beaf).
+- Added 2026-12-10 evening: PR 339 (G-0090 T-01, loop publishes a passed fix try) merged on the owner word (dbef820).
+- Added 2026-12-10 evening: PR 340 (G-0091 T-01, resume after yes to a stale stop) merged on the owner word (819d30b).
+- Added 2026-12-10 night: PR 341 (G-0093 T-01, publish after number-step commits) merged on the owner word (142e25b); PR 342 (G-0094 T-01, exits 0 wording) merged (23a0101).
+- Added 2026-12-11: PR 343 (G-0095 T-01, plan refusal names the guide's last Ask me first) merged on the owner word (f150789).
+- Added 2026-12-11: PR 344 (G-0097 T-01, GOAL_COMMANDS one name per line) merged on the owner word (2c7ac94).
+- Added 2026-12-11: PR 345 (G-0096 T-01, close stale could-not-start rows) merged on the owner word (566953f). G-0241 asks the builder for a review queue design note (two tasks in review, fixed order).
+- Added 2026-12-11: PR 346 (G-0099 T-01, goal report counts Files changed from the diff) merged on the owner word (ed09eea). Video parameters spec now v2.1 with VP-12 (hackathon demo cut).
+- Added 2026-12-11: PR 347 (G-0241 design note, review queue of two tasks in fixed order) merged on the owner word (f09e747). The build waits for a task list the owner approves.
+- Added 2026-12-11: PR 348 (G-0100 T-01, publish prints the number of a draft PR it opened) merged on the owner word (030d343).
+- Added 2026-12-11: PR 349 (G-0102 T-01, repair a conflicting PR under goal.repair.lock) merged on the owner word (1a2e596).
+- Added 2026-12-11 (to PR 350): PR 350 (G-0114 T-01, one repair try of at most 120 seconds) merged on the owner word (b349540). Merges today: 337 d3c5aa4, 338 037beaf, 339 dbef820, 340 819d30b, 341 142e25b, 342 23a0101, 343 f150789, 344 2c7ac94, 345 566953f, 346 ed09eea, 347 f09e747, 348 030d343, 349 1a2e596, 350 b349540. D-110 (pace rule) and D-111 (review queue note) added to queue.md. Size of umwayi-os at 566953f: 26,070 lines of product code, 65,464 of tests, 95,488 of Python in total.
+- Added 2026-12-11 (after PR 350): PR 351 (outside, Q-0157, plan worktree removed at recording, outside PR does not hold the publish slot) merged on the owner word (b6c5e3f). It is the code for D-110.
+- Added 2026-12-11 (after PR 351): PR 352 (G-0116 T-01, fix publish under goal.repair.lock beside a running builder) merged on the owner word (d3b07ce).
+- Added 2026-12-11 (after PR 352): PR 353 (outside, Q-0140, ci_shards moves a file only when the shards are uneven) merged on the owner word (30fc7f5). It ends the shard reshuffle that appeared in 16 PRs in a row.
+- PR 354 merged (c6500ef), G-0128 T-01: merge_open gives the task known-limits part the next free number. Builder test B-0450: outside PR 353 merged, PR 354 conflicted, loop fixed it in about 1 minute.
+- PR 355 merged (0cbc0ca): a failed task says why (goalwhy.py, why.log mode 0600, queue row with cause, known limit 392). ci_shards.json gained one entry.
+- PR 356 merged (3d2f0be), G-0129 T-01: publish pushes a branch past the reviewed tip when the extra commits are a plain main merge or regen files. Conflict test 2 (B-0451): code conflict not cleared by the add-only rule; cause Q-0197.
+- PR 357 merged (42a91c9), outside: one writer for queue.md (flock on the root), one step budget reservation (budget_race exits 3), trouble.log (known limit 394).
+- 2026-12-11 14:34 Owner order G-0256: one goal, one PR, the Modal run and the panel together, finish before Sunday 23:59. Plan: docs/plans/umwayi-os-modal-run-plan-2026-12-11.md.
+- PR 358 merged (951a87a), G-0130 T-01: a guide start closes only queue rows of its own goal, with the run nonce and one logbook line for the reason (known limit 395).
+- PR 359 merged (52f158e), G-0132 T-01: the goal loop starts the next task while at most one finished task waits to be published (MAX_WAITING 1).
+- PR 360 merged (eb8a4fd), G-0133 T-01: each early return of the CI step and main merge step says its cause once per head (goalpr.merge_answer tells unreadable from mergeable).
+- PR 361 merged (0ea8598), outside, concurrency step 2: each goal child has a run id, so entries and spend go to the right run (W9.R15.2 changed, known limit 397).
 - Not done: nothing on Modal has run yet. The owner has not yet answered the per-lane PR rule, the Modal Secrets or the go words.
-- Not committed yet: waits for the builder to open the hub PR (G-0227). Never committed: `.claude/`, `docs/plans/mcp-the-bridge-brief.pdf`, `site/tools/__pycache__/`.
