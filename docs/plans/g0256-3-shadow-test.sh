@@ -46,6 +46,13 @@ if [ -n "${UMWAYI_BUILDERS:-}" ]; then
   case "$UMWAYI_BUILDERS" in *[!A-Za-z0-9_.,-]*) echo "UMWAYI_BUILDERS must be agent names with commas between them"; exit 64;; esac
   BUILDERS=", \"builders\": [\"$(printf '%s' "$UMWAYI_BUILDERS" | sed 's/,/", "/g')\"]"
 fi
+# Testers and guides take turns too (umwayi-os pull request 382): UMWAYI_TESTERS and UMWAYI_GUIDES, in the same form.
+for PAIR in "testers:${UMWAYI_TESTERS:-}" "guides:${UMWAYI_GUIDES:-}"; do
+  KEY="${PAIR%%:*}"; NAMES="${PAIR#*:}"
+  [ -n "$NAMES" ] || continue
+  case "$NAMES" in *[!A-Za-z0-9_.,-]*) echo "The $KEY must be agent names with commas between them"; exit 64;; esac
+  BUILDERS="$BUILDERS, \"$KEY\": [\"$(printf '%s' "$NAMES" | sed 's/,/", "/g')\"]"
+done
 mkdir -p "$HOME_DIR"
 [ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
 cd "$ROOT"
