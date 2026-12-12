@@ -12,6 +12,12 @@ set -e
 [ $# -ge 3 ] || { echo "usage: bash g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]"; exit 64; }
 A="$1"; B="$2"; C="$3"; SECONDS_="${4:-1800}"; ROOT="${5:-$HOME/workspace/umwayi-self}"
 HOME_DIR="$HOME/workspace/umwayi-home"
+# The panel as a list (umwayi-os pull request 384): UMWAYI_PANEL="name1,name2,..." names two to six agents of two or
+# more helpers, in place of the three names above. A helper is added or removed in this list alone. Not given, the
+# three names are the panel, as before.
+PANEL_CSV="${UMWAYI_PANEL:-$A,$B,$C}"
+case "$PANEL_CSV" in *[!A-Za-z0-9_.,-]*) echo "UMWAYI_PANEL must be agent names with commas between them"; exit 64;; esac
+PANEL_JSON="\"$(printf '%s' "$PANEL_CSV" | sed 's/,/", "/g')\""
 # The project's cap for one day, in UU. Every run in the root counts toward it, also runs outside a slice.
 # Not given, it is the root's own limit for a day (the per_day line of: python3 -m umwayi budget status), so the
 # owner's budget in the root is the one limit and no second, smaller guess stops a slice. The first cap of 300 was a
@@ -63,21 +69,22 @@ if git fetch --quiet origin main && git merge --ff-only --quiet FETCH_HEAD; then
 else
   echo "The root was not fast forwarded (a change that is not committed, or no network). It starts on $(git rev-parse --short HEAD)."
 fi
-python3 - "$A" "$B" "$C" <<'PY'
+python3 - "$PANEL_CSV" <<'PY'
 import sys
 from deploy import shadow
-word = shadow.panel_problem(".", sys.argv[1:4])
+names = sys.argv[1].split(",")
+word = shadow.panel_problem(".", names)
 if word:
-    print(f"No: these three are no panel ({word}). {shadow.PANEL_TEXT}")
-    print("Platforms found:", dict(zip(sys.argv[1:4], shadow.platforms_of(".", sys.argv[1:4]))))
+    print(f"No: these are no panel ({word}). {shadow.PANEL_TEXT}")
+    print("Platforms found:", dict(zip(names, shadow.platforms_of(".", names))))
     sys.exit(2)
-print("The panel is one agent of each helper.")
+print("The panel:", dict(zip(names, shadow.platforms_of(".", names))))
 PY
 REPO="$(git remote get-url origin | sed 's#git@github.com:#https://github.com/#; s#\.git$##')"
 cat > "$HOME_DIR/projects.json" <<JSON
 {"version": 1, "projects": [{"id": "self", "kind": "self", "repo": "$REPO", "branch_prefix": "umwayi/",
   "volume": "umwayi-project-self", "queue_file": "queue.md", "daily_cap_uu": $CAP, "schedule": "0 */6 * * *",
-  "enabled": true, "panel": ["$A", "$B", "$C"]$ACTS$BUILDERS}]}
+  "enabled": true, "panel": [$PANEL_JSON]$ACTS$BUILDERS}]}
 JSON
 python3 -m deploy.projects check "$HOME_DIR/projects.json"
 echo "--- $COMMAND, with slices of $SECONDS_ seconds. To end it from another terminal:"
