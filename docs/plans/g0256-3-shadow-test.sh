@@ -11,6 +11,10 @@ set -e
 [ $# -ge 3 ] || { echo "usage: bash g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]"; exit 64; }
 A="$1"; B="$2"; C="$3"; SECONDS_="${4:-1800}"; ROOT="${5:-$HOME/workspace/umwayi-self}"
 HOME_DIR="$HOME/workspace/umwayi-home"
+# The project's cap for one day, in UU. Every run in the root counts toward it, also runs outside a slice. The owner
+# sets it: UMWAYI_DAILY_CAP_UU=2500 bash g0256-3-shadow-test.sh ...   (300 when not given)
+CAP="${UMWAYI_DAILY_CAP_UU:-300}"
+case "$CAP" in ''|*[!0-9]*) echo "UMWAYI_DAILY_CAP_UU must be a whole number"; exit 64;; esac
 mkdir -p "$HOME_DIR"
 [ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
 cd "$ROOT"
@@ -27,7 +31,7 @@ PY
 REPO="$(git remote get-url origin | sed 's#git@github.com:#https://github.com/#; s#\.git$##')"
 cat > "$HOME_DIR/projects.json" <<JSON
 {"version": 1, "projects": [{"id": "self", "kind": "self", "repo": "$REPO", "branch_prefix": "umwayi/",
-  "volume": "umwayi-project-self", "queue_file": "queue.md", "daily_cap_uu": 300, "schedule": "0 */6 * * *",
+  "volume": "umwayi-project-self", "queue_file": "queue.md", "daily_cap_uu": $CAP, "schedule": "0 */6 * * *",
   "enabled": true, "panel": ["$A", "$B", "$C"]}]}
 JSON
 python3 -m deploy.projects check "$HOME_DIR/projects.json"
