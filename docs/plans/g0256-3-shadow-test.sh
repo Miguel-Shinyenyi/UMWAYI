@@ -49,6 +49,13 @@ fi
 mkdir -p "$HOME_DIR"
 [ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
 cd "$ROOT"
+# The newest main first: the driver's own code is loaded once, when it starts, so the root is fast forwarded before
+# that. Only a fetch and a fast-forward-only merge; a root that cannot take it is left as it is and one line says so.
+if git fetch --quiet origin main && git merge --ff-only --quiet FETCH_HEAD; then
+  echo "The root is at the main of origin: $(git rev-parse --short HEAD)."
+else
+  echo "The root was not fast forwarded (a change that is not committed, or no network). It starts on $(git rev-parse --short HEAD)."
+fi
 python3 - "$A" "$B" "$C" <<'PY'
 import sys
 from deploy import shadow
