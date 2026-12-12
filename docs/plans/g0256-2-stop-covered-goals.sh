@@ -1,10 +1,10 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Repo: UMWAYI (hub), path docs/plans/g0256-2-stop-covered-goals.sh, new.
 # Step 2: end the goals whose work is already merged. Since pull request 366 the goal loop gives a failed task a fix try
 # by itself, so a failed task of merged work would be built again and spend budget. Stopping a goal only makes things
 # safer and can be run by anyone; it is here for you to decide.
-#     sh g0256-2-stop-covered-goals.sh [ROOT]            the goals with a failed or stopped task whose work is merged
-#     sh g0256-2-stop-covered-goals.sh [ROOT] plans      also the seven old plans whose work is merged
+#     bash g0256-2-stop-covered-goals.sh [ROOT]            the goals with a failed or stopped task whose work is merged
+#     bash g0256-2-stop-covered-goals.sh [ROOT] plans      also the seven old plans whose work is merged
 set -e
 ROOT="${1:-$HOME/workspace/umwayi-self}"
 cd "$ROOT"

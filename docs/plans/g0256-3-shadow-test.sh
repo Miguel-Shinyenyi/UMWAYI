@@ -1,13 +1,14 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Repo: UMWAYI (hub), path docs/plans/g0256-3-shadow-test.sh, new.
 # Step 3: the first shadow test of the panel on the laptop. It starts the goal loop through the driver for one slice,
 # then the panel votes on what waits (pull requests, plans, answers) and nothing is merged or approved by it.
-#     sh g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]
+#     bash g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]
+#     for example: bash g0256-3-shadow-test.sh u-guide2 u-muse u-opencode
 # The three names are agents of ROOT/agents.yaml, one each of Claude Code (platform claude-code), Muse Code (platform
 # muse) and OpenCode (platform opencode). With any other three the panel does nothing and says so.
 # It spends real credits: the loop builds what is approved, and each vote is two helper runs.
 set -e
-[ $# -ge 3 ] || { echo "usage: sh g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]"; exit 64; }
+[ $# -ge 3 ] || { echo "usage: bash g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]"; exit 64; }
 A="$1"; B="$2"; C="$3"; SECONDS_="${4:-1800}"; ROOT="${5:-$HOME/workspace/umwayi-self}"
 HOME_DIR="$HOME/workspace/umwayi-home"
 mkdir -p "$HOME_DIR"
