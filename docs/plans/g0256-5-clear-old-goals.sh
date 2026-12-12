@@ -24,5 +24,5 @@ stop G-0033 "the fix loop on the task's own branch: merged as goals G-0047 and G
 stop G-0036 "finish the fix loop: merged as goal G-0090"
 stop G-0061 "three small loops: its last task was stopped by the owner"
 echo "--- G-0081 T-01: pull request 335 merged on 2026-12-10"
-python3 -m umwayi goal merged G-0081 T-01 || echo "    (not recorded: read the line above)"
+python3 -m umwayi goal merged G-0081 T-01 --commit cef2df4227d2eac6fb29b355758d6db098932cd7 || echo "    (not recorded: read the line above)"
 echo "done"
