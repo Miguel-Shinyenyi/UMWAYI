@@ -12,9 +12,17 @@ set -e
 [ $# -ge 3 ] || { echo "usage: bash g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]"; exit 64; }
 A="$1"; B="$2"; C="$3"; SECONDS_="${4:-1800}"; ROOT="${5:-$HOME/workspace/umwayi-self}"
 HOME_DIR="$HOME/workspace/umwayi-home"
-# The project's cap for one day, in UU. Every run in the root counts toward it, also runs outside a slice. The owner
-# sets it: UMWAYI_DAILY_CAP_UU=2500 bash g0256-3-shadow-test.sh ...   (300 when not given)
-CAP="${UMWAYI_DAILY_CAP_UU:-300}"
+# The project's cap for one day, in UU. Every run in the root counts toward it, also runs outside a slice.
+# Not given, it is the root's own limit for a day (the per_day line of: python3 -m umwayi budget status), so the
+# owner's budget in the root is the one limit and no second, smaller guess stops a slice. The first cap of 300 was a
+# guess: one task with its plan and the panel's votes costs about 650 to 750 UU, and one start reserves 600 UU.
+# To set a smaller cap: UMWAYI_DAILY_CAP_UU=4000 bash g0256-3-shadow-test.sh ...
+CAP="${UMWAYI_DAILY_CAP_UU:-}"
+if [ -z "$CAP" ]; then
+  CAP="$(cd "$ROOT" && python3 -m umwayi budget status 2>/dev/null | sed -n 's/^per_day: .*(limit \([0-9][0-9]*\) UU).*/\1/p' | head -1)"
+  [ -n "$CAP" ] || { echo "The root's limit for a day could not be read. Set UMWAYI_DAILY_CAP_UU=N."; exit 64; }
+  echo "The cap for today is the root's own limit for a day: $CAP UU."
+fi
 case "$CAP" in ''|*[!0-9]*) echo "UMWAYI_DAILY_CAP_UU must be a whole number"; exit 64;; esac
 # The panel acts (the owner, 2026-12-12): UMWAYI_PANEL_ACTS=1 lets the panel approve plans, answer retries and merge
 # pull requests from its first vote (panel_after 0). It needs umwayi-os pull request 371 in ROOT and the owner's Yes
