@@ -1,8 +1,8 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Repo: UMWAYI (hub), path docs/plans/g0256-close-covered-rows.sh, new.
 # The queue rows of PART C that merged work already covers, each with its reason. Answering a row is the owner's
 # command at the owner's terminal, so the builder could not run this. Run it in a terminal:
-#     sh g0256-close-covered-rows.sh ~/workspace/umwayi-self
+#     bash g0256-close-covered-rows.sh ~/workspace/umwayi-self
 # It stops at the first row that umwayi refuses. Rows built in pull request 366 are at the end: run those after it merges.
 set -e
 ROOT="${1:?give the umwayi root, for example ~/workspace/umwayi-self}"
