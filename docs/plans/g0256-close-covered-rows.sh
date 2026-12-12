@@ -7,8 +7,14 @@
 set -e
 ROOT="${1:?give the umwayi root, for example ~/workspace/umwayi-self}"
 row() {
-  python3 -m umwayi --root "$ROOT" queue answer "$1" --answer "$2" --revisit-if none 2>/dev/null \
-    || python3 -m umwayi --root "$ROOT" queue answer "$1" --answer "$2"
+  # A row that is closed already is skipped, so the script can be run again after it stopped halfway.
+  if python3 -m umwayi --root "$ROOT" queue list --status closed 2>/dev/null | grep -q "^$1 "; then
+    echo "--- $1 is closed already: skipped"; return 0
+  fi
+  out="$(python3 -m umwayi --root "$ROOT" queue answer "$1" --answer "$2" --revisit-if none 2>&1)" \
+    || out="$(python3 -m umwayi --root "$ROOT" queue answer "$1" --answer "$2" 2>&1)" \
+    || { case "$out" in *"is closed"*) echo "--- $1 is closed already: skipped"; return 0;; *) echo "$out"; return 1;; esac; }
+  echo "$out"
   python3 -m umwayi --root "$ROOT" queue close "$1"
 }
 cd "$ROOT"
