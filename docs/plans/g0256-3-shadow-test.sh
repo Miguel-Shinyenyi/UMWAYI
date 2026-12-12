@@ -4,6 +4,7 @@
 # then the panel votes on what waits (pull requests, plans, answers) and nothing is merged or approved by it.
 #     bash g0256-3-shadow-test.sh CLAUDE_AGENT MUSE_AGENT OPENCODE_AGENT [SECONDS] [ROOT]
 #     for example: bash g0256-3-shadow-test.sh u-guide2 u-muse u-opencode
+# The Claude Code name may be the guide or the builder: with pull request 371 the member of the author's helper sits out.
 # The three names are agents of ROOT/agents.yaml, one each of Claude Code (platform claude-code), Muse Code (platform
 # muse) and OpenCode (platform opencode). With any other three the panel does nothing and says so.
 # It spends real credits: the loop builds what is approved, and each vote is two helper runs.
@@ -15,6 +16,12 @@ HOME_DIR="$HOME/workspace/umwayi-home"
 # sets it: UMWAYI_DAILY_CAP_UU=2500 bash g0256-3-shadow-test.sh ...   (300 when not given)
 CAP="${UMWAYI_DAILY_CAP_UU:-300}"
 case "$CAP" in ''|*[!0-9]*) echo "UMWAYI_DAILY_CAP_UU must be a whole number"; exit 64;; esac
+# The panel acts (the owner, 2026-12-12): UMWAYI_PANEL_ACTS=1 lets the panel approve plans, answer retries and merge
+# pull requests from its first vote (panel_after 0). It needs umwayi-os pull request 371 in ROOT and the owner's Yes
+# rules for panel_approve, panel_answer and goal_merge in ROOT/rules.yaml; without a rule the panel still only votes.
+# Not given, the panel only votes, as before.
+ACTS=""; NEEDED=20
+if [ "${UMWAYI_PANEL_ACTS:-0}" = "1" ]; then ACTS=', "panel_merges": true, "panel_approves": true, "panel_after": 0'; NEEDED=0; fi
 mkdir -p "$HOME_DIR"
 [ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
 cd "$ROOT"
@@ -32,7 +39,7 @@ REPO="$(git remote get-url origin | sed 's#git@github.com:#https://github.com/#;
 cat > "$HOME_DIR/projects.json" <<JSON
 {"version": 1, "projects": [{"id": "self", "kind": "self", "repo": "$REPO", "branch_prefix": "umwayi/",
   "volume": "umwayi-project-self", "queue_file": "queue.md", "daily_cap_uu": $CAP, "schedule": "0 */6 * * *",
-  "enabled": true, "panel": ["$A", "$B", "$C"]}]}
+  "enabled": true, "panel": ["$A", "$B", "$C"]$ACTS}]}
 JSON
 python3 -m deploy.projects check "$HOME_DIR/projects.json"
 echo "--- one slice of $SECONDS_ seconds. To end it early from another terminal:"
@@ -40,6 +47,7 @@ echo "    cd $ROOT && python3 -m deploy.driver stop self --home $HOME_DIR --proj
 python3 -m deploy.driver go self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json"
 python3 -m deploy.driver run self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json" --slice-seconds "$SECONDS_" || echo "--- the slice ended with exit $?"
 echo "--- shadow rows so far:"
-python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl"
+if [ "$NEEDED" = "0" ]; then python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl" 0
+else python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl"; fi
 echo "--- the end review of the root:"
 python3 -m deploy.review "$ROOT" --cap 300
