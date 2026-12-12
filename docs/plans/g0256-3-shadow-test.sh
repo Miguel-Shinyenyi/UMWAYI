@@ -35,6 +35,17 @@ if [ "${UMWAYI_PANEL_ACTS:-0}" = "1" ]; then ACTS=', "panel_merges": true, "pane
 SLICES="${UMWAYI_SLICES:-1}"
 case "$SLICES" in ''|*[!0-9]*) echo "UMWAYI_SLICES must be a whole number from 1 to 24"; exit 64;; esac
 MORE=""; if [ "$SLICES" != "1" ]; then MORE="--slices $SLICES"; fi
+# Keeping on (umwayi-os pull request 376): UMWAYI_KEEP=1 starts the driver's keep command. It is started once and starts
+# every next round of slices itself after a wait, until the stop command below is given. It runs while this terminal
+# runs. Not given, one run of UMWAYI_SLICES slices, as before.
+COMMAND="run"; if [ "${UMWAYI_KEEP:-0}" = "1" ]; then COMMAND="keep"; MORE=""; fi
+# Builders take turns (umwayi-os pull request 376): UMWAYI_BUILDERS="name1,name2" names the agents of ROOT/agents.yaml
+# that build in turn when the panel approves a plan. Not given, the builder of the last approved goal stays.
+BUILDERS=""
+if [ -n "${UMWAYI_BUILDERS:-}" ]; then
+  case "$UMWAYI_BUILDERS" in *[!A-Za-z0-9_.,-]*) echo "UMWAYI_BUILDERS must be agent names with commas between them"; exit 64;; esac
+  BUILDERS=", \"builders\": [\"$(printf '%s' "$UMWAYI_BUILDERS" | sed 's/,/", "/g')\"]"
+fi
 mkdir -p "$HOME_DIR"
 [ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
 cd "$ROOT"
@@ -52,13 +63,13 @@ REPO="$(git remote get-url origin | sed 's#git@github.com:#https://github.com/#;
 cat > "$HOME_DIR/projects.json" <<JSON
 {"version": 1, "projects": [{"id": "self", "kind": "self", "repo": "$REPO", "branch_prefix": "umwayi/",
   "volume": "umwayi-project-self", "queue_file": "queue.md", "daily_cap_uu": $CAP, "schedule": "0 */6 * * *",
-  "enabled": true, "panel": ["$A", "$B", "$C"]$ACTS}]}
+  "enabled": true, "panel": ["$A", "$B", "$C"]$ACTS$BUILDERS}]}
 JSON
 python3 -m deploy.projects check "$HOME_DIR/projects.json"
-echo "--- one slice of $SECONDS_ seconds. To end it early from another terminal:"
+echo "--- $COMMAND, with slices of $SECONDS_ seconds. To end it from another terminal:"
 echo "    cd $ROOT && python3 -m deploy.driver stop self --home $HOME_DIR --projects $HOME_DIR/projects.json"
 python3 -m deploy.driver go self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json"
-python3 -m deploy.driver run self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json" --slice-seconds "$SECONDS_" $MORE || echo "--- the slice ended with exit $?"
+python3 -m deploy.driver "$COMMAND" self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json" --slice-seconds "$SECONDS_" $MORE || echo "--- the driver ended with exit $?"
 echo "--- shadow rows so far:"
 if [ "$NEEDED" = "0" ]; then python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl" 0
 else python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl"; fi
