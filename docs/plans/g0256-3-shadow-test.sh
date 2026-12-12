@@ -22,6 +22,11 @@ case "$CAP" in ''|*[!0-9]*) echo "UMWAYI_DAILY_CAP_UU must be a whole number"; e
 # Not given, the panel only votes, as before.
 ACTS=""; NEEDED=20
 if [ "${UMWAYI_PANEL_ACTS:-0}" = "1" ]; then ACTS=', "panel_merges": true, "panel_approves": true, "panel_after": 0'; NEEDED=0; fi
+# Slices one after another (umwayi-os pull request 371): UMWAYI_SLICES=6 keeps starting a new slice while the last one
+# moved something, the stop flag is not set and the cap is not reached. 1 when not given, as before.
+SLICES="${UMWAYI_SLICES:-1}"
+case "$SLICES" in ''|*[!0-9]*) echo "UMWAYI_SLICES must be a whole number from 1 to 24"; exit 64;; esac
+MORE=""; if [ "$SLICES" != "1" ]; then MORE="--slices $SLICES"; fi
 mkdir -p "$HOME_DIR"
 [ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
 cd "$ROOT"
@@ -45,7 +50,7 @@ python3 -m deploy.projects check "$HOME_DIR/projects.json"
 echo "--- one slice of $SECONDS_ seconds. To end it early from another terminal:"
 echo "    cd $ROOT && python3 -m deploy.driver stop self --home $HOME_DIR --projects $HOME_DIR/projects.json"
 python3 -m deploy.driver go self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json"
-python3 -m deploy.driver run self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json" --slice-seconds "$SECONDS_" || echo "--- the slice ended with exit $?"
+python3 -m deploy.driver run self --home "$HOME_DIR" --projects "$HOME_DIR/projects.json" --slice-seconds "$SECONDS_" $MORE || echo "--- the slice ended with exit $?"
 echo "--- shadow rows so far:"
 if [ "$NEEDED" = "0" ]; then python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl" 0
 else python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl"; fi
