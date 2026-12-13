@@ -102,4 +102,4 @@ echo "--- shadow rows so far:"
 if [ "$NEEDED" = "0" ]; then python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl" 0
 else python3 -m deploy.shadow report "$HOME_DIR/panel-shadow.jsonl"; fi
 echo "--- the end review of the root:"
-python3 -m deploy.review "$ROOT" --cap 300
+python3 -m deploy.review "$ROOT" --cap "$CAP"
