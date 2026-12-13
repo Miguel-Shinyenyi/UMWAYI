@@ -59,6 +59,13 @@ for PAIR in "testers:${UMWAYI_TESTERS:-}" "guides:${UMWAYI_GUIDES:-}"; do
   case "$NAMES" in *[!A-Za-z0-9_.,-]*) echo "The $KEY must be agent names with commas between them"; exit 64;; esac
   BUILDERS="$BUILDERS, \"$KEY\": [\"$(printf '%s' "$NAMES" | sed 's/,/", "/g')\"]"
 done
+# Separate lanes (umwayi-os pull request 386): UMWAYI_LANES=1 runs planning, building and review side by side: one
+# loop only plans, the others only build, and the panel acts during the slice. UMWAYI_LOOPS=N (1 to 4) is how many
+# loops build side by side, each on another goal. Both need pull request 386 in ROOT: before it the project file is refused.
+if [ "${UMWAYI_LANES:-0}" = "1" ]; then BUILDERS="$BUILDERS, \"lanes\": true"; fi
+if [ -n "${UMWAYI_LOOPS:-}" ]; then
+  case "$UMWAYI_LOOPS" in 1|2|3|4) BUILDERS="$BUILDERS, \"loops\": $UMWAYI_LOOPS";; *) echo "UMWAYI_LOOPS must be 1 to 4"; exit 64;; esac
+fi
 mkdir -p "$HOME_DIR"
 [ -e "$HOME_DIR/root" ] || ln -s "$ROOT" "$HOME_DIR/root"
 cd "$ROOT"
