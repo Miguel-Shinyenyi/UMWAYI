@@ -16,6 +16,7 @@ Today a helper reads a queue row and writes a plan with little view of the code.
 |---|---|---|
 | The Linux MAINTAINERS file, and OWNERS files in folders | Every path belongs to a named area | A code map: every file belongs to one area, read from the folders |
 | A work breakdown structure | A large aim is split until each leaf is one piece of work | The goal tree: split until a leaf fits one pull request |
+| Networking, operating systems, databases | Each solved one hard problem with a mechanism that is now standard | A register: for each area of the project, the proven mechanism and the gap to it |
 | Design review before code (an RFC) | The idea is argued before it is built | The dialog and the panel vote happen on the goal, not on the finished code |
 | A merge queue | Changes that touch the same files are ordered, the rest run side by side | A conflict forecast from the files each leaf claims |
 | A build graph | Work runs in dependency order | Leaves are queued in the order of what depends on what |
@@ -47,15 +48,40 @@ Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. The 
 
 **Step 4. The current module, strictly.** Finish what try 6, step 3 began. A `main-goal.md` with no current module, or one that is not a module of the file, is refused with one fixed line. The root of the tree is the current module. Check: a planted answer for another module adds no node.
 
-**Step 5. The three questions.** When the tree has no leaf left to queue, the panel is asked in order: are we there yet; what can be added that satisfies the main goal or gets closer to it; which efficient systems that exist today can we copy. Each helper gets the main goal file whole and the slice of the map for the current module. The answers are goals, not small tasks. Each has an area, checks, and "clear: yes or no" with the open question. One record per ask, keyed on the hash of the main goal file and the tree, so the same question is not asked twice. Check: an answer with "clear: no" adds no node and lands in the open questions file.
+### Part C: the self-build questions
 
-**Step 6. Splitting, as deep as needed.** A node is too large when it claims more files, or more areas, than one pull request can hold (the limits come from the plan size rule that exists). The panel splits it into children. Each child gets the slice of the map for its own area only, so the context shrinks as the tree deepens. Splitting stops when a leaf fits. A leaf is one goal for shadow mode. Check: a node of three areas becomes children of one area each; at depth 4 a node that still does not fit goes to the open questions file, not to the queue.
+This part is the engine of the module. It runs for any project umwayi-os builds, umwayi-os itself included, from that project's own root, main goal file and code map. It is what makes a project keep building itself after the first talk.
 
-**Step 7. The panel judges each node.** One vote per node, with the judges rule and the vote record of a pull request. Two accepts keep the node. Anything else drops it and keeps the reason. A dropped node is not voted on again for the same text. Check: a reject adds no node and spends no second vote.
+The owner's words, 2026-12-15: "the panel asks are we there yet what else needs to be added, what will make the current system flawless like current networking systems operating systems databases etc".
 
-### Part C: vetted early
+**Step 5. Are we there yet.** Asked when the tree has no leaf left to queue, and after every module's last leaf merges. Each line under "Where this ends" in the main goal file is one row. For each row the panel says yes, partly or no, and must point at proof in the project: a file, a test, a command and its output. A yes with no proof counts as no. The result is one record: the lines met, the lines not met, and the proof. Check: a planted yes with no file named is recorded as no; a main goal whose every line is met with proof adds no node and says so in one line.
 
-**Step 8. The deterministic vet.** Before any judge is asked, code checks a leaf. Each failure is one fixed word.
+**Step 6. What else needs to be added.** For each line not met, and for the current module, the panel proposes goals that close the gap. The answers are goals, not small tasks. Each has an area, checks, and "clear: yes or no" with the open question. Check: an answer with "clear: no" adds no node and lands in the open questions file; an answer for another module adds nothing.
+
+**Step 7. What would make it flawless: copy systems that already are.** This is its own question with its own record, not a line inside another prompt. For each area of the code map, the panel names the proven system that solves the same problem, the exact mechanism it uses, what the project does today, and the gap. One row per area in a kept register:
+
+| Field | Example for umwayi-os |
+|---|---|
+| Area | The driver's lanes and locks |
+| The problem | Several workers, one shared resource |
+| The proven system | An operating system scheduler and its run queue |
+| Its mechanism | A queue per resource, a time slice, a worker that starves is moved up |
+| What we do today | One open pull request; a stuck one holds the slot |
+| The gap, as a goal | A stuck holder gives up the slot after a bound, and takes it back in turn |
+
+The fields the panel draws from are fixed in code, so no field is skipped: networking (acknowledge, retry with backoff, timeouts, flow control), operating systems (scheduling, process supervision, isolation, signals), databases (write ahead log, transactions, recovery after a crash, constraints), version control and merge queues, build systems and package managers. A project of another kind gets the fields that fit it, chosen in the talk. The panel answers from its own knowledge. Each gap becomes a proposed goal for step 6's path. A row is asked again only when the area's code changed. Check: every area of the map has a row or a stated reason for none; a row without a named mechanism is refused; an area whose files did not change is not asked twice.
+
+**Step 8. Evidence of what is not flawless.** The questions do not run on opinion alone. Code gathers, per area, what went wrong since the last ask: pull requests refused and why, waits for the owner, fix tries, conflicts, tasks the system gave up on, and the findings of the scan of try 6, step 15. That list goes to the panel with steps 6 and 7, so "what would make this flawless" starts from the failures the project really had. One record per ask, keyed on the hash of the main goal file, the tree and the evidence, so the same question is not asked twice. A bound on asks per day stays. Check: a planted week of records gives the area with the most refusals first; the same state asks nothing new.
+
+### Part D: from answers to a tree
+
+**Step 9. Splitting, as deep as needed.** A node is too large when it claims more files, or more areas, than one pull request can hold (the limits come from the plan size rule that exists). The panel splits it into children. Each child gets the slice of the map for its own area only, so the context shrinks as the tree deepens. Splitting stops when a leaf fits. A leaf is one goal for shadow mode. Check: a node of three areas becomes children of one area each; at depth 4 a node that still does not fit goes to the open questions file, not to the queue.
+
+**Step 10. The panel judges each node.** One vote per node, with the judges rule and the vote record of a pull request. Two accepts keep the node. Anything else drops it and keeps the reason. A dropped node is not voted on again for the same text. Check: a reject adds no node and spends no second vote.
+
+### Part E: vetted early
+
+**Step 11. The deterministic vet.** Before any judge is asked, code checks a leaf. Each failure is one fixed word.
 
 | Check | Why |
 |---|---|
@@ -69,25 +95,25 @@ Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. The 
 
 Check: one planted leaf per row is refused with that row's word and never reaches a judge.
 
-**Step 9. Integrity on a rebuild.** A leaf that changes code that exists must name what keeps holding. From the code map, the test modules that cover its files are attached as checks that must stay green, and no older test file may change unless the leaf says which and why. Check: a leaf on `umwayi/goalrun.py` carries the modules that cover it; the builder's prompt lists them.
+**Step 12. Integrity on a rebuild.** A leaf that changes code that exists must name what keeps holding. From the code map, the test modules that cover its files are attached as checks that must stay green, and no older test file may change unless the leaf says which and why. Check: a leaf on `umwayi/goalrun.py` carries the modules that cover it; the builder's prompt lists them.
 
-**Step 10. The conflict forecast and the order.** From the areas and the "depends on" lines, code orders the leaves. Leaves with no file in common may run side by side. Leaves that share a file run one after the other, each cut from the one before. The order is the order of the queue. Check: three leaves, two sharing a file, give one pair in order and one free leaf; a cycle is refused.
+**Step 13. The conflict forecast and the order.** From the areas and the "depends on" lines, code orders the leaves. Leaves with no file in common may run side by side. Leaves that share a file run one after the other, each cut from the one before. The order is the order of the queue. Check: three leaves, two sharing a file, give one pair in order and one free leaf; a cycle is refused.
 
-### Part D: the dialog
+### Part F: the dialog
 
-**Step 11. The talk.** The terminal talk that exists is extended. The owner states an idea or a change. The panel answers with: can it be built, which existing systems it resembles, what it would rebuild, what must keep holding, and the proposed tree. The owner changes it or types `agree`. Rounds are capped. The open questions file is raised here, never queued. Check: a talk with planted helpers ends in a vetted tree after `agree`, and in no change without it.
+**Step 14. The talk.** The terminal talk that exists is extended. The owner states an idea or a change. The panel answers with: can it be built, which existing systems it resembles, what it would rebuild, what must keep holding, and the proposed tree. The owner changes it or types `agree`. Rounds are capped. The open questions file is raised here, never queued. Check: a talk with planted helpers ends in a vetted tree after `agree`, and in no change without it.
 
-**Step 12. The main goal file on agreement.** On `agree`, a dated part is added to `main-goal.md`. The owner's text is never rewritten. One logbook entry, with the hash before and after. Check: the file before the dated part is byte equal.
+**Step 15. The main goal file on agreement.** On `agree`, a dated part is added to `main-goal.md`. The owner's text is never rewritten. One logbook entry, with the hash before and after. Check: the file before the dated part is byte equal.
 
-**Step 13. A later conversation.** A new talk on a tree that exists changes only the nodes it names. A changed node goes back for vetting. A node that is building is not pulled; the change waits for it. Check: a change to one leaf leaves its siblings' states alone.
+**Step 16. A later conversation.** A new talk on a tree that exists changes only the nodes it names. A changed node goes back for vetting. A node that is building is not pulled; the change waits for it. Check: a change to one leaf leaves its siblings' states alone.
 
-### Part E: the hand-over to shadow mode
+### Part G: the hand-over to shadow mode
 
-**Step 14. Drawing to the queue.** Only vetted leaves of the current module are queued, in the forecast order. The row carries the node id. The plan lane plans from the node: the node's area is the limit of the plan's files, and its checks are the plan's checks. Check: a plan that names a file outside the node's area is refused before the panel sees it.
+**Step 17. Drawing to the queue.** Only vetted leaves of the current module are queued, in the forecast order. The row carries the node id. The plan lane plans from the node: the node's area is the limit of the plan's files, and its checks are the plan's checks. Check: a plan that names a file outside the node's area is refused before the panel sees it.
 
-**Step 15. What shadow mode sends back.** A merged pull request marks its leaf done. A parent is done when its children are. A leaf whose pull request is refused twice, or conflicts, goes back to the tree for vetting with the reason, in place of more fix tries on a goal that was wrong. Check: a second reject moves the leaf back and frees the slot.
+**Step 18. What shadow mode sends back.** A merged pull request marks its leaf done. A parent is done when its children are. A leaf whose pull request is refused twice, or conflicts, goes back to the tree for vetting with the reason, in place of more fix tries on a goal that was wrong. When the last leaf of the tree is done, step 5 runs again: are we there yet. That closes the loop, and it is how a project keeps building itself. Check: a second reject moves the leaf back and frees the slot. The merge of the last leaf starts one new ask.
 
-**Step 16. The view.** A command shows the tree with states, and the driver's status line says how many leaves are vetted, queued, building and done. The record is the one the mind map of module 3 will read. Check: the output for a planted tree matches a kept file.
+**Step 19. The view.** A command shows the tree with states, and the driver's status line says how many leaves are vetted, queued, building and done. The record is the one the mind map of module 3 will read. Check: the output for a planted tree matches a kept file.
 
 ## How we will know it worked
 
@@ -115,7 +141,7 @@ Not built by try 7: the chat in the interface (module 3), accounts (module 2), a
 
 ## Open questions for the owner
 
-1. **The shadow mode gaps.** Six rows wait: Q-0592, Q-0599, Q-0602, Q-0603, Q-0615, Q-0623. Recommended: they are the first commits of try 7, before step 1, so no pull request is spent on them alone. Step 8 already closes Q-0623.
+1. **The shadow mode gaps.** Six rows wait: Q-0592, Q-0599, Q-0602, Q-0603, Q-0615, Q-0623. Recommended: they are the first commits of try 7, before step 1, so no pull request is spent on them alone. Step 11 already closes Q-0623.
 2. **Who writes `main-goal.md`.** Recommended: only the owner's `agree` in the talk writes the dated part, as the talk does today. The panel alone never writes it. When the panel agrees with nobody present, its proposal waits in a file.
 3. **Existing systems.** Recommended: the panel compares from its own knowledge only. Nothing is sent outside the repository.
 4. **The first tree.** Recommended: the first real use of the talk is this module's own remaining work, then module 2, so the tree is proven on umwayi-os before another project uses it.
