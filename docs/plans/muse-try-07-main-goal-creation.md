@@ -46,7 +46,22 @@ Read from the code on 2026-12-15, on the try 6 branch.
 
 ## The parts
 
-Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. The order is build order: each part stands on the one before.
+Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. Twenty one steps: two of groundwork and nineteen of the module. The order is build order: each part stands on the one before.
+
+### Part 0: groundwork, before the module
+
+These come first so the module stands on clean ground. Each is a commit.
+
+**Step 0.1. The shadow mode gaps that wait.** Six queue rows found while try 6 was built: Q-0592 (a failed task whose pull request merged is not always recorded), Q-0599 (the tester never rotates), Q-0602 (a story is checked for overclaim words before publish), Q-0603 (a corrected pull request text starts no CI run), Q-0615 (a refused pull request whose goal budget is spent holds the slot), Q-0623 (the same work planned twice). Plus whatever the test of try 6 in real runs finds. Check: one test per row that fails without the change.
+
+**Step 0.2. Remove what limits the code to umwayi-os.** The owner's words, 2026-12-15: "make the limitation changes in muse try 7". An audit by code first, then the changes. On 2026-12-15, 23 Python files under `umwayi/`, `deploy/` and `tools/` name umwayi-os, its goal root or its repository. Some are right (a comment, a default the project's file overrides). Some are limits, for example the pull request header that points at umwayi-os's own logo, the source repository names fixed in `umwayi/guidance.py`, and the git identity in `deploy/container.py`. The step:
+
+1. A scan lists every place the code names umwayi-os, a path under it, its repository, or assumes Python or its folder layout. Each place is marked: a limit, or fine and why.
+2. Every limit in the path a project takes from a main goal to a merged pull request is removed: the value moves to the project's own files, with today's value as what umwayi-os's own files say.
+3. A limit outside that path is listed in the known limits with its file, and becomes a row.
+4. Guarded files and files only the owner changes are not edited. A limit found in one is reported to the owner with the exact change.
+
+Check: the planted project (not umwayi-os, not Python) goes from a queue row to a published pull request in a test, with fake helpers and a fake GitHub, and no text of that pull request names umwayi-os. The scan of step 1 then finds no limit left in that path.
 
 ### Part A: the panel gets context of the code
 
@@ -144,7 +159,7 @@ Measured on real runs after the merge, against the morning of 2026-12-15.
 
 1. Try 6 is merged and has been tested in real runs. The owner's rule of 2026-12-15.
 2. The line under "Current module" in `main-goal.md` says "Main goal creation". That file is the owner's. Try 6, step 3 plans only rows of the current module, so the loop will not take this work while the line says "Shadow mode".
-3. The shadow mode gaps already found have a home. See the first open question.
+3. The shadow mode gaps already found have a home: step 0.1.
 
 ## How it is built
 
@@ -152,9 +167,19 @@ As try 6 was: Muse Code builds each step from a brief in its own worktree, Claud
 
 Not built by try 7: the chat in the interface (module 3), accounts (module 2), and any search of the web by the panel.
 
-## Open questions for the owner
+## Decisions this plan builds on
 
-1. **The shadow mode gaps.** Six rows wait: Q-0592, Q-0599, Q-0602, Q-0603, Q-0615, Q-0623. Recommended: they are the first commits of try 7, before step 1, so no pull request is spent on them alone. Step 11 already closes Q-0623.
-2. **Who writes `main-goal.md`.** Recommended: only the owner's `agree` in the talk writes the dated part, as the talk does today. The panel alone never writes it. When the panel agrees with nobody present, its proposal waits in a file.
-3. **Existing systems.** Recommended: the panel compares from its own knowledge only. Nothing is sent outside the repository.
-4. **The first real trees.** Recommended: two, side by side. One on umwayi-os, for this module's remaining work. One on a small project that is not umwayi-os, made from an idea in the talk, so the module is proven on what it is for. The second needs a project root and a repository; say which idea to use.
+The owner has not ruled on the first three. The plan uses the line given unless the owner says otherwise before the step is built.
+
+1. **The shadow mode gaps** are the first commits of try 7 (step 0.1), so no pull request is spent on them alone.
+2. **Who writes the main goal file.** Only the owner's `agree` in the talk adds the dated part, as the talk does today. The panel alone never writes it. With nobody present, its proposal waits in a file.
+3. **Proven systems.** The panel answers from its own knowledge. Nothing is sent outside the repository, and the helpers' web tools stay off.
+4. **Other projects.** The owner, 2026-12-15: "I will provide other projects to be worked on". Until then the planted project of the tests stands in. When a project arrives, its first talk makes its own tree, and the measures above are counted on it.
+
+## Ready to start when
+
+1. Try 6 is merged.
+2. Try 6 has been tested in real runs, and what the runs found is added to step 0.1.
+3. The owner has moved the line under "Current module".
+
+Then the briefs are written, one per step, each naming the guard tests of the files it touches and the planted project it must pass on.
