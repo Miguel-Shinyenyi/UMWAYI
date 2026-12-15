@@ -46,7 +46,7 @@ Read from the code on 2026-12-15, on the try 6 branch.
 
 ## The parts
 
-Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. Twenty one steps: two of groundwork and nineteen of the module. The order is build order: each part stands on the one before.
+Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. Twenty four steps: two of groundwork, nineteen of the module, and three for the first other project. The order is build order: each part stands on the one before.
 
 ### Part 0: groundwork, before the module
 
@@ -142,6 +142,28 @@ Check: one planted leaf per row is refused with that row's word and never reache
 
 **Step 19. The view.** A command shows the tree with states, and the driver's status line says how many leaves are vetted, queued, building and done. The record is the one the mind map of module 3 will read. Check: the output for a planted tree matches a kept file.
 
+### Part H: the first other project
+
+The owner, 2026-12-15: "I pick the open agentic web challenge one as the first project and umwayi-os should create the repo itself using the gh access".
+
+The project is the Open Agentic Web Challenge, decision D-108 in the hub's `queue.md` (2026-12-10): a new public repository, built by umwayi-os, with its mistakes fed back as tasks. The owner is registered. The event ends 2027-01-11 08:00 PT.
+
+**Step 20. Start a project.** One command starts a project from nothing. umwayi-os does every part itself:
+
+1. It creates the repository with the GitHub command line access the machine already has: public, with an open source licence and a first commit. The name and the licence are agreed in the talk before anything is created.
+2. It makes the project's goal root, with the files a project needs: the main goal file from the talk, the rules, the queue, the budgets.
+3. It adds the first CI workflow to the new repository, so the first pull request has a check to pass.
+4. It adds the project to the driver's list of projects, off until the owner turns it on.
+5. It writes one logbook entry per part, so a start that stops halfway goes on from where it stopped and never creates a second repository.
+
+What the command never does: create a private or paid repository, delete or rename a repository, write a secret into one, or submit anything to an event. It creates only after `agree` in the talk, once per agreement. Check: with a fake GitHub, a start creates one public repository and one root; a second run creates nothing; a start that fails at part 3 goes on at part 3; a request for a private repository is refused with one fixed line.
+
+**Step 21. The challenge as the first main goal.** The first talk for this project starts from the event's own rules: what must be built, what is judged, what is not allowed, the dates. The owner gives the rules to the talk as a file, since the helpers' web tools stay off. The panel answers with what can be built in the time, the proven systems it would copy, and the tree. The dates of the event go into the main goal file, and the "are we there yet" of step 5 measures against the rules and the time left. Check: a talk with a planted rules file ends in a tree whose root names the event's end date, and a leaf that breaks a planted rule is refused by the vet.
+
+**Step 22. What the project teaches comes back.** Every wait, refusal and hand repair on this project is written as a row in the queue of umwayi-os, marked with the project it came from. This is the point of the exercise: the project tests the building, and umwayi-os is repaired from what it finds. Check: a planted wait on the project adds one row to the umwayi-os queue and no second row for the same cause.
+
+What stays with the owner on this project: the registration, any account or key the event needs, the video, and the submission itself.
+
 ## How we will know it worked
 
 Measured on real runs after the merge, against the morning of 2026-12-15.
@@ -165,7 +187,7 @@ Measured on real runs after the merge, against the morning of 2026-12-15.
 
 As try 6 was: Muse Code builds each step from a brief in its own worktree, Claude Code reviews every diff, sends a step back when it is wrong, and combines the commits on one branch. One pull request, "Muse 7 of 10", with the full suite run once by CI. Each brief names the guard tests of the files it touches, so the mistake of try 6 is not repeated.
 
-Not built by try 7: the chat in the interface (module 3), accounts (module 2), and any search of the web by the panel.
+Not built by try 7: the chat in the interface (module 3), accounts and sign-in (module 2), and any search of the web by the panel. Step 20 takes the one part of module 2 the first project needs: starting a project.
 
 ## Decisions this plan builds on
 
@@ -174,12 +196,16 @@ The owner has not ruled on the first three. The plan uses the line given unless 
 1. **The shadow mode gaps** are the first commits of try 7 (step 0.1), so no pull request is spent on them alone.
 2. **Who writes the main goal file.** Only the owner's `agree` in the talk adds the dated part, as the talk does today. The panel alone never writes it. With nobody present, its proposal waits in a file.
 3. **Proven systems.** The panel answers from its own knowledge. Nothing is sent outside the repository, and the helpers' web tools stay off.
-4. **Other projects.** The owner, 2026-12-15: "I will provide other projects to be worked on". Until then the planted project of the tests stands in. When a project arrives, its first talk makes its own tree, and the measures above are counted on it.
+4. **Other projects.** The owner, 2026-12-15: the first is the Open Agentic Web Challenge (Part H), and umwayi-os creates its repository itself. Others follow from the owner. The planted project of the tests stays as the fixture.
 
 ## Ready to start when
 
 1. Try 6 is merged.
 2. Try 6 has been tested in real runs, and what the runs found is added to step 0.1.
 3. The owner has moved the line under "Current module".
+
+4. For Part H: the owner has put the event's rules in a file, and has named the repository and the licence in the talk.
+
+The time matters. The event ends 2027-01-11 08:00 PT. Try 6 must be tested and try 7 built and merged with weeks left for the project itself, so try 7 should start within days of the try 6 merge.
 
 Then the briefs are written, one per step, each naming the guard tests of the files it touches and the planted project it must pass on.
