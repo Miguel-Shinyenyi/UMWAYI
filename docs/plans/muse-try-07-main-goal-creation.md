@@ -10,6 +10,18 @@ This file replaces the task lists of goals 1.1 to 1.8 in `docs/plans/umwayi-os-m
 
 Today a helper reads a queue row and writes a plan with little view of the code. The panel sees the plan late, at the vote, and refuses most of them. On the morning of 2026-12-15 the plan lane made 11 plans in an hour: 2 reached a build, 8 were refused or stopped, 1 was a repeat of work already merged. Try 7 moves the judgement to the front. The panel, holding a map of the code, makes a tree of goals. Each goal is vetted before it is queued. Shadow mode then receives goals that fit one pull request, name their files, carry their checks, and do not overlap each other.
 
+## Built for any project, tested on umwayi-os
+
+umwayi-os exists to build other people's projects. The main goal says so. The self build is only the test bed: it is how we find out whether the building works and how efficient it is. So this module is built for any project, and no step may depend on umwayi-os being the project.
+
+The rules every step follows:
+
+1. Every function takes the project's root. Nothing reads a path, a file name, a module name or a list that belongs to umwayi-os.
+2. What differs between projects comes from that project's own files: its main goal file, its rules, its checks, its language.
+3. Every step's tests run twice: on a small planted project that is not umwayi-os and is not Python (a web front with a database is the fixture), and on umwayi-os. A step that passes only on umwayi-os is not done.
+4. One test reads the module's code and fails if it holds a path of umwayi-os.
+5. The examples in this file that name umwayi-os are examples. A new project's first talk makes its own tree, its own register of proven systems and its own modules.
+
 ## What it copies from systems that already work
 
 | System | What it does | What try 7 takes |
@@ -38,7 +50,7 @@ Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. The 
 
 ### Part A: the panel gets context of the code
 
-**Step 1. The code map.** Deterministic code, no helper. It walks the repository and writes one record: folder, area name, files, size, the test modules that cover each file (from the CI map that exists), and a mark on every file only the owner changes and every guarded module. A command shows it. Check: the map of the real tree lists every tracked Python file exactly once, and marks `umwayi/goalgit.py` as guarded.
+**Step 1. The code map.** Deterministic code, no helper. It walks the project's repository and writes one record: folder, area name, files of every language, size, the tests that cover each file, and a mark on every file only the owner changes and every guarded file. Nothing in it is read from umwayi-os's own lists. The protected files come from the project's own rules file. The tests that cover a file come from a ladder that works on any project: the project's own map of tests when it has one, else the test files that import or name the file, else the tests of the same folder, else "no test found", which is itself a finding for step 8. A command shows the map. Check: on a planted project in another language, with no map of tests, every tracked file is listed exactly once and each has tests or "no test found"; on umwayi-os, the file the project's rules mark as guarded is marked.
 
 **Step 2. The slice.** A function gives the part of the map for a set of folders, cut to a size limit, as the text a judge reads. Check: a slice never passes the context limit that refused G-0225 (417 KB), and says what it left out.
 
@@ -60,7 +72,7 @@ The owner's words, 2026-12-15: "the panel asks are we there yet what else needs 
 
 **Step 7. What would make it flawless: copy systems that already are.** This is its own question with its own record, not a line inside another prompt. For each area of the code map, the panel names the proven system that solves the same problem, the exact mechanism it uses, what the project does today, and the gap. One row per area in a kept register:
 
-| Field | Example for umwayi-os |
+| Field | Example, from umwayi-os as the project |
 |---|---|
 | Area | The driver's lanes and locks |
 | The problem | Several workers, one shared resource |
@@ -95,7 +107,7 @@ The fields the panel draws from are fixed in code, so no field is skipped: netwo
 
 Check: one planted leaf per row is refused with that row's word and never reaches a judge.
 
-**Step 12. Integrity on a rebuild.** A leaf that changes code that exists must name what keeps holding. From the code map, the test modules that cover its files are attached as checks that must stay green, and no older test file may change unless the leaf says which and why. Check: a leaf on `umwayi/goalrun.py` carries the modules that cover it; the builder's prompt lists them.
+**Step 12. Integrity on a rebuild.** A leaf that changes code that exists must name what keeps holding. From the code map, the test modules that cover its files are attached as checks that must stay green, and no older test file may change unless the leaf says which and why. Check: on the planted project, a leaf on a file that has tests carries those tests, and the builder's prompt lists them; a leaf on a file with no test found must add one.
 
 **Step 13. The conflict forecast and the order.** From the areas and the "depends on" lines, code orders the leaves. Leaves with no file in common may run side by side. Leaves that share a file run one after the other, each cut from the one before. The order is the order of the queue. Check: three leaves, two sharing a file, give one pair in order and one free leaf; a cycle is refused.
 
@@ -126,6 +138,7 @@ Measured on real runs after the merge, against the morning of 2026-12-15.
 | Pull requests refused for scope | Several each day | Rare, and each names a file |
 | Pull requests that conflict with main | 444, G-0187 T-02 | Only between leaves the forecast ordered |
 | Pull requests merged with nobody stepping in | 3 of 6 | To be counted honestly, not promised |
+| The same measures on a project that is not umwayi-os | Not measured | Counted from its first tree |
 
 ## What must be true before try 7 starts
 
@@ -144,4 +157,4 @@ Not built by try 7: the chat in the interface (module 3), accounts (module 2), a
 1. **The shadow mode gaps.** Six rows wait: Q-0592, Q-0599, Q-0602, Q-0603, Q-0615, Q-0623. Recommended: they are the first commits of try 7, before step 1, so no pull request is spent on them alone. Step 11 already closes Q-0623.
 2. **Who writes `main-goal.md`.** Recommended: only the owner's `agree` in the talk writes the dated part, as the talk does today. The panel alone never writes it. When the panel agrees with nobody present, its proposal waits in a file.
 3. **Existing systems.** Recommended: the panel compares from its own knowledge only. Nothing is sent outside the repository.
-4. **The first tree.** Recommended: the first real use of the talk is this module's own remaining work, then module 2, so the tree is proven on umwayi-os before another project uses it.
+4. **The first real trees.** Recommended: two, side by side. One on umwayi-os, for this module's remaining work. One on a small project that is not umwayi-os, made from an idea in the talk, so the module is proven on what it is for. The second needs a project root and a repository; say which idea to use.
