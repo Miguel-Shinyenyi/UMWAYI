@@ -404,4 +404,36 @@ Entries before 2026-10-01 are in `archive/SYNC_LOG/2026-09.md` (A-011 in `archiv
 - PR 359 merged (52f158e), G-0132 T-01: the goal loop starts the next task while at most one finished task waits to be published (MAX_WAITING 1).
 - PR 360 merged (eb8a4fd), G-0133 T-01: each early return of the CI step and main merge step says its cause once per head (goalpr.merge_answer tells unreadable from mergeable).
 - PR 361 merged (0ea8598), outside, concurrency step 2: each goal child has a run id, so entries and spend go to the right run (W9.R15.2 changed, known limit 397).
+- 2026-12-11 23:44 Owner order G-0262: build everything left in PR 366 (L-02, L-03, T-04 code, T-06 rest, T-07, T-08 harness, T-09, the panel P-01 to P-08), then a proof phase where umwayi-os self fixes what the tests find.
+- 2026-12-12 03:40 Muse free credits read on the billing page: US$143.98 (about 14,398 UU). Sent to the builder as G-0264 to refresh credits.yaml (left_uu 14398, read 2026-12-12). Reading goes stale after two days.
+- 2026-12-12 Owner said review and merge 369; merged as b622263 (G-0140 T-01, driver fast forwards a clean root to main). Sent as G-0265.
+- 2026-12-12 Owner said review and merge 372; merged as 02cda28 (G-0140 T-02, driver stops stale goals, at most 20 a slice). Sent as G-0266.
+- 2026-12-12 Owner said review and merge 371; merged as 80c7b84 (the panel acts on the project number, judges by helper, Muse Code and OpenCode build behind the gate). Sent as G-0267. I read 200,000 of 215,000 diff characters.
+- 2026-12-12 Owner said review and merge 373; merged as 14282e4 (goal next passes over a gap row that asks the owner to decide). Sent as G-0268.
+- 2026-12-12 Owner said review and merge 374; merged as 8024345 (six test leftover files removed, test fixed). Sent as G-0269.
+- 2026-12-12 Owner said review and merge 377; merged as 3c35147 (the panel acts during a slice, a refused merge is not asked again at the same head). Sent as G-0270.
+- 2026-12-12 Owner asked to give the builder the video parameters for PR videos; spec file VIDEO-PARAMETERS-FOR-PR-VIDEOS-2026-12-12.txt in the feedback folder, sent as G-0271. Nothing starts until the owner says go.
+- 2026-12-12 Owner said review and merge 378; merged as da24db2 (a passed commit status counts as green so the panel can merge). Sent as G-0272.
+- 2026-12-12 Owner said review and merge 379; merged as faead5b (queue first, the builder story of a PR, optional story video). Sent as G-0273.
+- 2026-12-12 Owner said review and merge 375; merged as 9faaf49 (G-0146 T-01, stale start rows of earlier goals are closed). Sent as G-0274.
+- 2026-12-12 Owner said review and merge 380; merged as 773c3c4 (video switch is the video line of units.yaml; veto window does not hold the driver; keep restarts on new code). Sent as G-0275.
+- 2026-12-12 Owner said review and merge 381; merged as 2498545 (G-0149 T-01, loop starts no new task while its open PR conflicts or fails CI). Sent as G-0276.
+- 2026-12-12 Owner said review and merge 383; merged as ad1d032 (G-0149 T-02, one repair lane per root). Sent as G-0277.
+- 2026-12-12 Owner said review and merge 382; merged as 6597f3b (every helper holds every role, OpenCode model switch with handover notes, builder story, Muse credit reading is a weekly notice, veto window 3 minutes). Sent as G-0278.
+- 2026-12-13 Owner said review and merge 384; merged as 22a341a (the panel is two to six agents of two or more helpers). Sent as G-0279.
+- 2026-12-13 AWS check: both support cases still open (AWS replied 11 Dec on both, no fix). Bedrock retest with Anthropic, Amazon Nova and Meta Llama models all fail with Error 002, so the block is account wide. Reply with three screenshots sent to case 179672377200445 on the owner word. Credit still US$0 used, no Bedrock path in umwayi-os.
+- 2026-12-13 Follow up sent to AWS on the Kiro case 179486219700965 on the owner word (charge, credit, seat, link to the Bedrock block, asks for a date).
+- 2026-12-13: guide merged PR 385 (11cdaff), channel G-0280.
+- 2026-12-13: guide merged PR 387 (f0a7f15), channel G-0281.
+- 2026-12-13: guide merged PR 386 (66f28df), channel G-0282.
+- 2026-12-13: guide merged PR 388 (d99fbb6), channel G-0283.
+- 2026-12-13: guide merged PR 389 (597107c), channel G-0284.
+- 2026-12-13: guide merged PR 390 (ad79ffa), channel G-0285.
+- 2026-12-13: guide merged PR 391 (f6d99bd), channel G-0286.
+- 2026-12-13: guide merged PR 392 (a6188df), channel G-0287.
+- 2026-12-13: guide merged PR 393 (54dd36b), channel G-0288.
+- 2026-12-13: guide merged PR 395 (f470cc4), channel G-0289.
+- 2026-12-13: guide merged PR 396 (323339e), channel G-0290.
+- 2026-12-13: guide merged PR 394 (8011b85), channel G-0291.
+- 2026-12-13: guide merged PR 398 (990562a), channel G-0292.
 - Not done: nothing on Modal has run yet. The owner has not yet answered the per-lane PR rule, the Modal Secrets or the go words.

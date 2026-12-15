@@ -52,7 +52,7 @@ Each step is one commit, with its own tests in `tests/test_muse_try_07.py`. Twen
 
 These come first so the module stands on clean ground. Each is a commit.
 
-**Step 0.1. The shadow mode gaps that wait.** Six queue rows found while try 6 was built: Q-0592 (a failed task whose pull request merged is not always recorded), Q-0599 (the tester never rotates), Q-0602 (a story is checked for overclaim words before publish), Q-0603 (a corrected pull request text starts no CI run), Q-0615 (a refused pull request whose goal budget is spent holds the slot), Q-0623 (the same work planned twice). Plus whatever the test of try 6 in real runs finds. Check: one test per row that fails without the change.
+**Step 0.1. The shadow mode gaps that wait.** Six queue rows found while try 6 was built: Q-0592 (a failed task whose pull request merged is not always recorded), Q-0599 (the tester never rotates), Q-0602 (a story is checked for overclaim words before publish), Q-0603 (a corrected pull request text starts no CI run), Q-0615 (a refused pull request whose goal budget is spent holds the slot), Q-0623 (the same work planned twice). Fixes to try 6 itself are not part of try 7: the owner, 2026-12-15, "any fixes to muse try 6, will not be pushed to 7, you will handle them directly, let 7 focus on its own current assigned tasks". Claude Code handles those directly, in try 6 or in a pull request of its own. Check: one test per row that fails without the change.
 
 **Step 0.2. Remove what limits the code to umwayi-os.** The owner's words, 2026-12-15: "make the limitation changes in muse try 7". An audit by code first, then the changes. On 2026-12-15, 23 Python files under `umwayi/`, `deploy/` and `tools/` name umwayi-os, its goal root or its repository. Some are right (a comment, a default the project's file overrides). Some are limits, for example the pull request header that points at umwayi-os's own logo, the source repository names fixed in `umwayi/guidance.py`, and the git identity in `deploy/container.py`. The step:
 
@@ -201,7 +201,7 @@ The owner has not ruled on the first three. The plan uses the line given unless 
 ## Ready to start when
 
 1. Try 6 is merged.
-2. Try 6 has been tested in real runs, and what the runs found is added to step 0.1.
+2. Try 6 has been tested in real runs, and what the runs found is fixed by Claude Code directly, not here.
 3. The owner has moved the line under "Current module".
 
 4. For Part H: the rules file exists (`projects/open-agentic-web-challenge.md`). The owner says what the site is about and names the repository and the licence in the talk.
