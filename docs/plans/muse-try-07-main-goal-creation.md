@@ -158,7 +158,7 @@ The project is the Open Agentic Web Challenge, decision D-108 in the hub's `queu
 
 What the command never does: create a private or paid repository, delete or rename a repository, write a secret into one, or submit anything to an event. It creates only after `agree` in the talk, once per agreement. Check: with a fake GitHub, a start creates one public repository and one root; a second run creates nothing; a start that fails at part 3 goes on at part 3; a request for a private repository is refused with one fixed line.
 
-**Step 21. The challenge as the first main goal.** The first talk for this project starts from the event's own rules: what must be built, what is judged, what is not allowed, the dates. The owner gives the rules to the talk as a file, since the helpers' web tools stay off. The panel answers with what can be built in the time, the proven systems it would copy, and the tree. The dates of the event go into the main goal file, and the "are we there yet" of step 5 measures against the rules and the time left. Check: a talk with a planted rules file ends in a tree whose root names the event's end date, and a leaf that breaks a planted rule is refused by the vet.
+**Step 21. The challenge as the first main goal.** The first talk for this project starts from the event's own rules: what must be built, what is judged, what is not allowed, the dates. The rules file is `projects/open-agentic-web-challenge.md` in the hub (read from the event's pages on 2026-12-15), copied into the project's root, since the helpers' web tools stay off. The specification repository the event names is read into the root the same way. The panel answers with what can be built in the time, the proven systems it would copy, and the tree. The dates of the event go into the main goal file, and the "are we there yet" of step 5 measures against the rules and the time left. Check: a talk with a planted rules file ends in a tree whose root names the event's end date, and a leaf that breaks a planted rule is refused by the vet.
 
 **Step 22. What the project teaches comes back.** Every wait, refusal and hand repair on this project is written as a row in the queue of umwayi-os, marked with the project it came from. This is the point of the exercise: the project tests the building, and umwayi-os is repaired from what it finds. Check: a planted wait on the project adds one row to the umwayi-os queue and no second row for the same cause.
 
@@ -204,7 +204,7 @@ The owner has not ruled on the first three. The plan uses the line given unless 
 2. Try 6 has been tested in real runs, and what the runs found is added to step 0.1.
 3. The owner has moved the line under "Current module".
 
-4. For Part H: the owner has put the event's rules in a file, and has named the repository and the licence in the talk.
+4. For Part H: the rules file exists (`projects/open-agentic-web-challenge.md`). The owner says what the site is about and names the repository and the licence in the talk.
 
 The time matters. The event ends 2027-01-11 08:00 PT. Try 6 must be tested and try 7 built and merged with weeks left for the project itself, so try 7 should start within days of the try 6 merge.
 
