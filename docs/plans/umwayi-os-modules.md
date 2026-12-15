@@ -12,6 +12,8 @@ Written 2026-12-14 by Claude Code from the owner's words of that day. It is a pl
 
 ## Module 1: main goal creation
 
+The build plan for this module is `docs/plans/muse-try-07-main-goal-creation.md` (2026-12-15). Where the two differ, that file is current.
+
 Module goal: umwayi-os builds from the main goal by itself, through deterministic code, and a person makes a main goal by talking with the panel.
 
 Exists today: `deploy/maingoal.py` reads `main-goal.md`, asks one guide "are we there" when fewer than 2 plannable rows are open, and adds at most 5 task rows. A terminal talk (`--talk DRAFT --panel A,B,C`) writes the file when the owner types `agree`.
